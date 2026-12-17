@@ -1,0 +1,42 @@
+# =========================
+# WordPress Core (Docker tự bung khi chạy docker compose up -d)
+# =========================
+/*.php
+/license.txt
+/readme.html
+/.htaccess
+/wp-admin/
+/wp-includes/
+
+# =========================
+# WordPress Content - Media, Cache, Upgrade & Backups
+# (Giữ nguyên themes, plugins, mu-plugins, languages)
+# =========================
+/wp-content/uploads/
+/wp-content/blogs.dir/
+/wp-content/upgrade/
+/wp-content/upgrade-temp-backup/
+/wp-content/ai1wm-backups/
+/wp-content/backup-db/
+/wp-content/backups/
+/wp-content/cache/
+/wp-content/wflogs/
+/wp-content/wp-rocket-config/
+/wp-content/advanced-cache.php
+/wp-content/wp-cache-config.php
+/wp-content/object-cache.php
+/wp-content/db.php
+
+# =========================
+# Default WordPress Themes (Docker tự bung lại nếu thiếu)
+# =========================
+/wp-content/themes/twenty*/
+
+# =========================
+# Logs, OS & Dependencies
+# =========================
+*.log
+debug.log
+.DS_Store
+node_modules/
+vendor/
