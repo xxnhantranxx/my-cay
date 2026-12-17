@@ -44,6 +44,7 @@ src/wp-content/wp-cache-config.php
 # Node / NPM / Yarn / Composer Dependencies
 node_modules/
 vendor/
+!src/wp-content/plugins/**/vendor/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

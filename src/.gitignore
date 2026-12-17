@@ -40,3 +40,4 @@ debug.log
 .DS_Store
 node_modules/
 vendor/
+!/wp-content/plugins/**/vendor/
