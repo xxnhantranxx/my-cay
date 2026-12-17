@@ -1,0 +1,60 @@
+services:
+  wordpress:
+    image: wordpress:latest
+    container_name: my_cay_app
+    restart: unless-stopped
+    ports:
+      - "8081:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: my_cay_user
+      WORDPRESS_DB_PASSWORD: my_cay_password
+      WORDPRESS_DB_NAME: my_cay_db
+    volumes:
+      - ./src:/var/www/html
+      - ./config/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini
+      - ./config/apache-custom.conf:/etc/apache2/conf-enabled/apache-custom.conf
+    networks:
+      - my_cay_network
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.0
+    container_name: my_cay_db
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_ROOT_PASSWORD: my_cay_root_password
+      MYSQL_DATABASE: my_cay_db
+      MYSQL_USER: my_cay_user
+      MYSQL_PASSWORD: my_cay_password
+    volumes:
+      - my_cay_db_data:/var/lib/mysql
+    networks:
+      - my_cay_network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: my_cay_phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "8086:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 512M
+      MEMORY_LIMIT: 512M
+      MAX_EXECUTION_TIME: 600
+    networks:
+      - my_cay_network
+    depends_on:
+      - db
+
+volumes:
+  my_cay_db_data:
+    name: my_cay_db_data
+
+networks:
+  my_cay_network:
+    driver: bridge
