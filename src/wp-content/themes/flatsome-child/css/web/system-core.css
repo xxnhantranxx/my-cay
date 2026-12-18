@@ -1,28 +1,162 @@
-/* Import Google Fonts */
+/* Import Fonts: Signika Negative & Be Vietnam Pro */
 @font-face {
-  font-family: "Montserrat";
-  src: url("../../fonts/Montserrat/Montserrat-VariableFont_wght.ttf") format("truetype-variations"), url("../../fonts/Montserrat/Montserrat-VariableFont_wght.ttf") format("truetype");
-  font-weight: 100 900;
+  font-family: "Signika Negative";
+  src: url("../../fonts/Signika_Negative/static/SignikaNegative-Light.ttf") format("truetype");
+  font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Montserrat";
-  src: url("../../fonts/Montserrat/Montserrat-Italic-VariableFont_wght.ttf") format("truetype-variations"), url("../../fonts/Montserrat/Montserrat-Italic-VariableFont_wght.ttf") format("truetype");
-  font-weight: 100 900;
+  font-family: "Signika Negative";
+  src: url("../../fonts/Signika_Negative/static/SignikaNegative-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Signika Negative";
+  src: url("../../fonts/Signika_Negative/static/SignikaNegative-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Signika Negative";
+  src: url("../../fonts/Signika_Negative/static/SignikaNegative-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Signika Negative";
+  src: url("../../fonts/Signika_Negative/static/SignikaNegative-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-Thin.ttf") format("truetype");
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-ThinItalic.ttf") format("truetype");
+  font-weight: 100;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: "Roboto";
-  src: url("../../fonts/Roboto/Roboto-VariableFont_wdth.ttf") format("truetype-variations"), url("../../fonts/Roboto/Roboto-VariableFont_wdth.ttf") format("truetype");
-  font-weight: 100 900;
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraLight.ttf") format("truetype");
+  font-weight: 200;
+  font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Roboto";
-  src: url("../../fonts/Roboto/Roboto-Italic-VariableFont_wdth.ttf") format("truetype-variations"), url("../../fonts/Roboto/Roboto-Italic-VariableFont_wdth.ttf") format("truetype");
-  font-weight: 100 900;
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraLightItalic.ttf") format("truetype");
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-Light.ttf") format("truetype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-LightItalic.ttf") format("truetype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-MediumItalic.ttf") format("truetype");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-SemiBoldItalic.ttf") format("truetype");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraBold.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-ExtraBoldItalic.ttf") format("truetype");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-Black.ttf") format("truetype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../../fonts/Be_Vietnam_Pro/BeVietnamPro-BlackItalic.ttf") format("truetype");
+  font-weight: 900;
   font-style: italic;
   font-display: swap;
 }
@@ -42,37 +176,37 @@ body .heading {
   font-size: 64px;
   line-height: 80px;
   font-weight: 700;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Signika Negative", sans-serif;
 }
 body h1 {
   font-size: 35px;
   line-height: 1.3em;
   font-weight: 700;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Signika Negative", sans-serif;
 }
 body h2 {
   font-size: 27px;
   line-height: 1.3em;
   font-weight: 700;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Signika Negative", sans-serif;
 }
 body h3 {
   font-size: 24px;
   line-height: 1.3em;
   font-weight: 700;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Signika Negative", sans-serif;
 }
 body h4 {
   font-size: 21px;
   line-height: 36px;
   font-weight: 700;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Signika Negative", sans-serif;
 }
 body h5 {
   font-size: 19px;
   line-height: 28px;
   font-weight: 700;
-  font-family: "Montserrat", sans-serif;
+  font-family: "Signika Negative", sans-serif;
 }
 body b,
 body strong {
@@ -83,7 +217,7 @@ body,
 .nav > li > a,
 .mobile-sidebar-levels-2 .nav > li > ul > li > a,
 .alt-font {
-  font-family: "Roboto", sans-serif;
+  font-family: "Be Vietnam Pro", sans-serif;
 }
 
 .single #comments {
@@ -173,11 +307,6 @@ body,
   transform: perspective(400px) rotate3d(1, 0, 0, -90deg);
   transform-origin: 50% 0;
 }
-#header .menu-item .sub-menu .menu-item a {
-  font-size: 15px;
-  font-weight: 500;
-  text-transform: inherit;
-}
 #header .menu-item.current-dropdown > .sub-menu {
   opacity: 1;
   transform: perspective(400px) rotate3d(1, 0, 0, 0);
@@ -190,9 +319,7 @@ body,
   display: flex;
   flex-direction: column;
   align-items: center;
-  top: 60px;
-  padding-inline: 0;
-  padding-block: 0;
+  top: 45px;
 }
 #header .menu-item.current-dropdown > .sub-menu > li.menu-item {
   width: 100%;
@@ -205,7 +332,7 @@ body,
   white-space: nowrap;
   padding: 5px 14px;
   color: #415076;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 400;
   border-radius: 6px;
   border: unset;
@@ -216,37 +343,16 @@ body,
   background: rgba(28, 43, 70, 0.04);
   color: var(--Mau_1);
 }
-#header .menu-item.current-dropdown > .sub-menu > li.menu-item > .sub-menu {
-  position: absolute;
-  opacity: 0;
-  transform: unset;
-  transform-origin: unset;
-  left: 100%;
-  right: auto;
-  top: 0;
-  background: #fff;
-  min-width: 160px;
-  box-shadow: 1px 1px 15px rgba(0, 0, 0, 0.15);
-  border-radius: 6px;
-  overflow: hidden;
-  display: none;
-}
-#header .menu-item.current-dropdown > .sub-menu > li.menu-item:hover > .sub-menu {
-  opacity: 1;
-  transition: opacity 0.2s, transform 0.2s;
-  display: block;
-}
 #header .menu-item.menu-item-has-block.current-dropdown > .sub-menu.nav-dropdown {
   border: unset;
   box-shadow: unset;
   padding: 0;
 }
 
-@media (min-width: 850px) {
-  .RemovePaddingBottom {
-    padding-bottom: 0 !important;
-  }
+.RemovePaddingBottom {
+  padding-bottom: 0 !important;
 }
+
 .wpcf7 .wpcf7-form .wpcf7-not-valid-tip {
   position: absolute;
   font-size: 14px;
@@ -389,7 +495,7 @@ body,
 }
 
 .woocommerce-cart.woocommerce-page .page-wrapper {
-  background: #f4f4f4;
+  background: #F4F4F4;
 }
 
 .cart-wrapper .main_cart_page {
@@ -406,7 +512,7 @@ body,
 
 .custom-cart > .large-4 .cart-sidebar .wc-proceed-to-checkout > a {
   font-weight: 400;
-  background: #f6c019;
+  background: #F6C019;
   height: 53px;
   display: flex;
   align-items: center;
@@ -642,44 +748,26 @@ body,
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-.pagination-cntt .page-numbers {
-  display: flex;
-  align-items: center;
-}
-.pagination-cntt .page-numbers li {
-  margin-left: 8px;
-}
-.pagination-cntt .page-numbers li .page-number {
-  padding: 0;
-  display: flex;
-  align-items: center;
   justify-content: center;
-  width: 45px;
-  height: 45px;
+  gap: 12px;
 }
 .pagination-cntt .pagination-feature-btn {
   margin: 0;
   width: 45px;
   height: 45px;
   border-radius: 50%;
-  color: #0a65f4;
+  color: #0A65F4;
   font-size: 14px;
   font-weight: 800;
-  border: 1px solid var(--Light-blue, #0a65f4);
+  border: 1px solid var(--Light-blue, #0A65F4);
   line-height: 45px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 .pagination-cntt .pagination-feature-btn.active, .pagination-cntt .pagination-feature-btn:hover {
-  background: var(--Light-blue, #0a65f4);
+  background: var(--Light-blue, #0A65F4);
   color: #fff;
-}
-
-.p-0 {
-  padding: 0;
 }
 
 @keyframes radio_check {
@@ -704,88 +792,81 @@ body,
   display: block;
 }
 
-.BoxWebsite {
+.group-button-bff {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-}
-.BoxWebsite .image-box-website,
-.BoxWebsite .text-box-website {
-  width: calc(50% - 10px);
-  flex: 0 0 auto;
+  gap: 25px;
 }
 
-.ButtonBFF .button-bff {
-  margin: 0;
-  border-radius: 34px;
-  background: linear-gradient(90deg, #F1951A 0%, #FE542D 100%);
-  text-transform: initial;
+.banner-transparent {
+  margin-top: -100px;
 }
 
-.home_heading h2 {
-  color: #F58220;
-  text-transform: uppercase;
-  text-align: center;
-  font-weight: 800;
-  font-size: 40px;
-}
-.home_heading p {
-  color: #FFF;
-  text-align: center;
-  font-weight: 400;
-  font-size: 16px;
-}
-.home_heading.small-size h2 {
-  font-size: 32px;
-}
-.home_heading.text-left h2,
-.home_heading.text-left p {
-  text-align: left;
-}
-
-._8aoy ._3prq .search-count {
-  font-size: 14px;
-  color: #999;
-  margin-bottom: 12px;
-}
-._8aoy ._3prq .list_search_result {
-  margin-bottom: 0;
-}
-._8aoy ._3prq .list_search_result .item {
-  margin-left: 0;
-  margin-bottom: 30px;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-}
-._8aoy ._3prq .list_search_result .item ._4nnm {
-  display: block;
-  width: 120px;
-  margin-right: 15px;
-  text-align: center;
-}
-._8aoy ._3prq .list_search_result .item ._4nnm img {
-  height: 120px;
+.wave-container {
+  z-index: 1;
+  position: relative;
   width: 100%;
-  -o-object-fit: cover;
-     object-fit: cover;
 }
-._8aoy ._3prq .list_search_result .item ._9lfn {
-  flex: 1;
+.wave-container::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 12.708px;
+  background-color: var(--wave-color, #FBFBFB);
+  pointer-events: none;
+  z-index: 0;
 }
-._8aoy ._3prq .list_search_result .item ._9lfn ._1hgo {
-  color: #05255f;
-  font-size: 18px;
-  font-weight: bold;
+.wave-container svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 1366px;
+  max-width: none;
+  height: 52px;
+  left: 50%;
+  transform: translateX(-50%);
 }
-._8aoy ._3prq .list_search_result .item ._9lfn ._1srv {
-  color: #999;
-  font-size: 14px;
+.wave-container img {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translate(-50%, 0);
+  z-index: 2;
+  animation: waveFloat 2s ease-in-out infinite;
 }
-._8aoy ._3prq .list_search_result .item ._9lfn ._5khu {
-  color: #333;
+
+@keyframes waveFloat {
+  0%, 100% {
+    transform: translate(-50%, 0);
+  }
+  50% {
+    transform: translate(-50%, -6px);
+  }
+}
+.HeadingIcon {
+  margin-bottom: 40px;
+}
+.HeadingIcon .subtitle {
+  color: #0B0B0B;
+  font-size: 20px;
+  font-weight: 300;
+  line-height: 22px;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+.HeadingIcon .title {
+  color: var(--Primary-3, #C4171F);
+  font-family: "Signika Negative";
+  font-size: 41px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 30px;
+  margin-bottom: 20px;
+}
+.HeadingIcon .description {
+  color: var(--Neutral-1, #484554);
   font-size: 15px;
+  line-height: 22px;
 }
-._8aoy ._3prq .list_search_result .item ._9lfn ._5khu p {
-  margin-bottom: 0;
-}/*# sourceMappingURL=system-core.css.map */

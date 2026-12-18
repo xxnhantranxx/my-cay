@@ -8,25 +8,9 @@ add_ux_builder_shortcode( 'BannerWebsite', array(
     'thumbnail' =>  $link_img_ux_gallery,
     'overlay'   => true,
     'options' => array(
-        'type' => array(
-            'type' => 'radio-buttons',
-            'heading' => __('Loại banner'),
-            'default' => 'image',
-            'options' => array(
-                'image'  => array( 'title' => 'Ảnh'),
-                'video'  => array( 'title' => 'Video'),
-            ),
-        ),
         'img' => array(
             'type' => 'image',
             'heading' => __('Image'),
-            'conditions' => 'type == "image"',
-            'default' => ''
-        ),
-        'video'=> array(
-            'type' => 'textfield',
-            'heading' => __('Video'),
-            'conditions' => 'type == "video"',
             'default' => ''
         ),
         'class' => array(

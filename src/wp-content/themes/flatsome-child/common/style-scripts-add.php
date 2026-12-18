@@ -29,6 +29,7 @@ function enqueue_frontend_styles() {
         'css-fw6' => '/assets/css/fontawesome-all.css',
         'css-select-2' => '/assets/css/select2.min.css',
         'style-swiper' => '/assets/css/swiper-bundle.min.css',
+        'style-fancybox' => '/assets/css/fancybox.css',
         'style-animate' => '/assets/css/animate.min.css',
         'style-system' => '/css/web/system-core.css',
         'style-footer' => '/css/web/footer.css',
@@ -53,6 +54,7 @@ function enqueue_footer_scripts() {
     $scripts = [
         'select2-js' => '/assets/js/select2.min.js',
         'swiper-js' => '/assets/js/swiper-bundle.min.js',
+        'fancybox-js' => '/assets/js/fancybox.umd.js',
         'wow-js' => '/assets/js/wow.js',
         'masonry-js' => '/assets/js/masonry.pkgd.min.js',
         'swiper-customize' => '/js/web/SwiperCustomize.js',

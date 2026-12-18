@@ -18,9 +18,9 @@ function Reviews($atts, $content)
                     $i = 1;
                     while (have_rows('reviews-home', 'option')) : the_row();
                         // Load sub field value.
-                        $name_review = get_sub_field('name_review');
-                        $avatar_review = get_sub_field('avatar_review');
-                        $content_review = get_sub_field('content_review');
+                        $name_review = get_sub_field('name_review', 'option');
+                        $avatar_review = get_sub_field('avatar_review', 'option');
+                        $content_review = get_sub_field('content_review', 'option');
                     ?>
                         <div class="box-review swiper-slide">
                             <div class="icon-box-img">

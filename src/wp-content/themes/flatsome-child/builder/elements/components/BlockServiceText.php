@@ -10,6 +10,12 @@ add_ux_builder_shortcode( 'BlockServiceText', array(
     'thumbnail' =>  $link_img,
     'overlay'   => true,
     'options' => array(
+        'subtitle' => array(
+            'type' => 'textfield',
+            'full_width' => true,
+            'heading' => __('Subtitle'),
+            'default' => ''
+        ),
         'title' => array(
             'type' => 'textfield',
             'full_width' => true,

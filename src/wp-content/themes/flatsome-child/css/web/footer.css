@@ -1,108 +1,79 @@
-#footer .customize-footer {
-  padding-bottom: 20px;
+#footer {
+  margin-top: -52px;
 }
-#footer .ft_r2 {
-  margin-top: 60px;
+
+.block_text_widget_footer h2 {
+  color: var(--Primary-2, #F8D18A);
+  font-family: "Be Vietnam Pro";
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  margin-bottom: 12px;
 }
-#footer .block-text-wiget-footer h2 {
-  color: #fff;
+
+.menu_footer .menu-item a {
+  color: #FFF;
   font-size: 15px;
+  font-weight: 300;
+}
+.menu_footer .menu-item a:hover {
+  color: #F8D18A;
+}
+
+.r_ft_c2 .menu_footer .menu-item a {
+  justify-content: center;
+}
+
+.r_ft_2 {
+  margin-top: 30px;
+}
+.r_ft_2 .copyright {
+  color: #FFF;
+  font-family: "Be Vietnam Pro";
+  font-size: 13px;
+  font-weight: 700;
   text-transform: uppercase;
-  margin-bottom: 20px;
-}
-#footer .list-widget {
-  margin-bottom: 0;
-}
-#footer .list-widget .menu-item {
+  text-align: center;
   display: flex;
   align-items: center;
-  color: #FFF;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 20px;
-  list-style: none;
-  margin-left: 0;
-  margin-bottom: 15px;
+  gap: 20px;
+  width: 100%;
 }
-#footer .list-widget .menu-item:last-child {
-  margin-bottom: 0;
-}
-#footer .list-widget .menu-item i {
-  width: 20px;
-  margin-right: 13px;
-  font-size: 16px;
-}
-#footer .list-widget .menu-item a {
+.r_ft_2 .copyright::before, .r_ft_2 .copyright::after {
+  content: "";
   flex: 1;
-  color: #fff;
-  font-size: 14px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.35);
 }
-#footer .list-widget .menu-item a:hover {
-  color: var(--Mau_2);
-}
-#footer .ft_r3 {
-  margin-top: 20px;
-  padding-top: 20px;
-  border-top: 1px solid #FA6E32;
-}
-#footer .ft_r3_c1 .col-inner {
-  max-width: 950px;
-  margin: 0 auto;
-}
-#footer .boxicon-copyright {
-  align-items: center;
-}
-#footer .boxicon-copyright p {
-  color: #FFF;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 24px;
-  margin-bottom: 0;
+.r_ft_2 .copyright p {
+  margin: 0;
+  flex-shrink: 0;
 }
 
-.follow-icons .zalo .icon-zalo {
-  background: url("../../img/zalo-icon.png");
-  background-repeat: no-repeat;
-  background-size: contain;
-  background-position: center;
-  width: 30px;
-  height: 30px;
-  display: inline-block;
-  vertical-align: middle;
-  position: relative;
-  top: -1px;
-}
-
-.copyright p {
-  margin-bottom: 0;
-  color: #FFF;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: normal;
-  opacity: 0.6;
-  padding-block: 8px;
+#footer .Section_Footer {
+  padding-bottom: 15px;
 }
 
 .arcontactus-widget .messangers-block {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
 }
 
 .arcontactus-widget .messangers-block:before {
-  border-top-color: #ffffff;
+  border-top-color: #FFFFFF;
 }
 
 .messangers-block .messanger p,
 .messangers-block .messanger .arcu-item-label {
-  color: #3b3b3b;
+  color: #3B3B3B;
 }
 
 .messangers-block .messanger:hover p,
 .messangers-block .messanger:hover .arcu-item-label {
-  color: #3b3b3b;
+  color: #3B3B3B;
 }
 
 .messangers-block .messanger:hover {
-  background-color: #f0f0f0;
+  background-color: #F0F0F0;
 }
 
 .arcontactus-widget .messanger p .arcu-item-subtitle,
@@ -140,7 +111,7 @@
 }
 
 .arcontactus-widget.right.arcontactus-message {
-  bottom: 80px;
+  bottom: 150px;
 }
 
 .arcontactus-widget .messangers-block,
@@ -176,20 +147,20 @@
 }
 
 .arcontactus-widget.no-bg .messanger .arcu-item-label {
-  background: #ffffff;
+  background: #FFFFFF;
 }
 
 .arcontactus-widget.no-bg .messanger:hover .arcu-item-label {
-  background: #f0f0f0;
+  background: #F0F0F0;
 }
 
 .arcontactus-widget.no-bg .messanger .arcu-item-label:before,
 .arcontactus-widget.no-bg .messanger:hover .arcu-item-label:before {
-  border-left-color: #f0f0f0;
+  border-left-color: #F0F0F0;
 }
 
 .arcontactus-widget.left.no-bg .messanger:hover .arcu-item-label:before {
-  border-right-color: #f0f0f0;
+  border-right-color: #F0F0F0;
   border-left-color: transparent;
 }
 
@@ -1585,7 +1556,7 @@
 }
 
 .arcontactus-widget .arcu-online-badge.offline {
-  background-color: #ff0000;
+  background-color: #FF0000;
 }
 
 .arcontactus-widget.arcu-elastic.left .messangers-block,
@@ -1617,7 +1588,7 @@
   top: 0;
   right: 0 !important;
   bottom: 0;
-  background: #ffffff;
+  background: #FFFFFF;
 }
 
 .arcontactus-widget.arcu-elastic .messangers-block .messangers-list-container,
@@ -1693,8 +1664,8 @@
   width: 120px;
   bottom: 0;
   transform: rotate(180deg);
-  color: #ffffff;
-  fill: #ffffff;
+  color: #FFFFFF;
+  fill: #FFFFFF;
   z-index: -1;
 }
 
@@ -1806,7 +1777,7 @@
 
 .arcontactus-widget.left .arcontactus-prompt.arcu-prompt-top:before {
   border-right: 8px solid transparent;
-  border-top: 8px solid #ffffff;
+  border-top: 8px solid #FFFFFF;
   border-left: 8px solid transparent;
   border-bottom: 0 none;
   left: 25px;
@@ -1814,7 +1785,7 @@
 }
 
 .arcontactus-widget.left .arcontactus-prompt:before {
-  border-right: 8px solid #fff;
+  border-right: 8px solid #FFF;
   border-top: 8px solid transparent;
   border-left: 8px solid transparent;
   border-bottom: 8px solid transparent;
@@ -2045,7 +2016,7 @@
 
 .arcontactus-widget.md.left .arcontactus-prompt.arcu-prompt-top:before {
   border-right: 8px solid transparent;
-  border-top: 8px solid #ffffff;
+  border-top: 8px solid #FFFFFF;
   border-left: 8px solid transparent;
   border-bottom: 0 none;
   left: 21px;
@@ -2129,7 +2100,7 @@
 
 .arcontactus-widget.sm.left .arcontactus-prompt.arcu-prompt-top:before {
   border-right: 8px solid transparent;
-  border-top: 8px solid #ffffff;
+  border-top: 8px solid #FFFFFF;
   border-left: 8px solid transparent;
   border-bottom: 0 none;
   left: 16px;
@@ -2349,7 +2320,7 @@
 .arcontactus-widget .arcontactus-message-button .form-icon img {
   width: 24px;
   height: 24px;
-  color: #ffffff;
+  color: #FFFFFF;
   line-height: 24px;
   font-size: 24px;
   margin: auto;
@@ -2440,7 +2411,7 @@
 }
 
 .arcontactus-widget .arcontactus-close {
-  color: #ffffff;
+  color: #FFFFFF;
 }
 
 .arcontactus-widget .arcontactus-close svg {
@@ -2461,7 +2432,7 @@
 .arcontactus-widget .messangers-block,
 .arcontactus-widget .arcontactus-prompt,
 .arcontactus-widget .arcu-popup {
-  background: #ffffff;
+  background: #FFFFFF;
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
   width: 200px;
   background-repeat: no-repeat;
@@ -2489,7 +2460,7 @@
   left: auto;
   display: inline-block !important;
   border-right: 8px solid transparent;
-  border-top: 8px solid #ffffff;
+  border-top: 8px solid #FFFFFF;
   border-left: 8px solid transparent;
   content: "";
 }
@@ -2622,7 +2593,7 @@
 
 .arcontactus-widget .arcu-popup .arcu-popup-header {
   padding: 18px 30px;
-  color: #ffffff;
+  color: #FFFFFF;
   background: #787878;
   border-radius: 7px 7px 0 0;
   font-family: Segoe UI, Frutiger, Frutiger Linotype, Dejavu Sans, Helvetica Neue, Arial, sans-serif;
@@ -2650,7 +2621,7 @@
   right: 25px;
   left: auto;
   border-right: 8px solid transparent;
-  border-top: 8px solid #ffffff;
+  border-top: 8px solid #FFFFFF;
   border-left: 8px solid transparent;
   border-bottom: 0 none;
 }
@@ -2700,7 +2671,7 @@
 
 .arcontactus-widget .messangers-block .arcu-menu-header {
   padding: 18px 15px;
-  color: #ffffff;
+  color: #FFFFFF;
   background: #787878;
   border-radius: 7px 7px 0 0;
   font-family: Segoe UI, Frutiger, Frutiger Linotype, Dejavu Sans, Helvetica Neue, Arial, sans-serif;
@@ -2793,7 +2764,7 @@
   width: 26px;
   height: 26px;
   cursor: pointer;
-  color: #ffffff;
+  color: #FFFFFF;
   background: #787878;
   border-radius: 50%;
   text-align: center;
@@ -2879,7 +2850,7 @@
 .arcontactus-widget .arcontactus-prompt:before {
   border-right: 8px solid transparent;
   border-top: 8px solid transparent;
-  border-left: 8px solid #fff;
+  border-left: 8px solid #FFF;
   border-bottom: 8px solid transparent;
   bottom: 16px;
   right: -15px;
@@ -2907,7 +2878,7 @@
   width: 26px;
   height: 26px;
   cursor: pointer;
-  color: #ffffff;
+  color: #FFFFFF;
   background: #787878;
   border-radius: 50%;
   text-align: center;
@@ -3514,7 +3485,7 @@
 }
 
 .arcontactus-widget.layout-personal .arcu-wellcome .arcu-wellcome-msg .arcu-wellcome-content .arcontactus-prompt-typing div {
-  background: #aaaaaa;
+  background: #AAAAAA;
   width: 6px;
   height: 6px;
 }
@@ -3605,7 +3576,7 @@
 }
 
 .arcontactus-widget .messanger:hover {
-  background-color: #eeeeee;
+  background-color: #EEEEEE;
 }
 
 .arcontactus-widget .messanger:before {
@@ -3667,7 +3638,7 @@
   border-radius: 50%;
   background-color: #fff;
   margin-right: 10px;
-  color: #ffffff;
+  color: #FFFFFF;
   text-align: center;
   vertical-align: middle;
 }
@@ -3733,7 +3704,7 @@
 }
 
 .arcontactus-widget .arcu-forms-container {
-  background: #ffffff;
+  background: #FFFFFF;
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.2);
   width: 410px;
   background-repeat: no-repeat;
@@ -3771,7 +3742,7 @@
   left: auto;
   display: inline-block !important;
   border-right: 8px solid transparent;
-  border-top: 8px solid #ffffff;
+  border-top: 8px solid #FFFFFF;
   border-left: 8px solid transparent;
   content: "";
 }
@@ -3860,7 +3831,7 @@
   margin-left: -18px;
   margin-right: -18px;
   padding: 18px 15px;
-  color: #ffffff;
+  color: #FFFFFF;
   border-radius: 7px 7px 0 0;
 }
 
@@ -3946,7 +3917,7 @@
   height: 36px;
   box-sizing: border-box;
   padding: 6px 10px 6px;
-  border: 1px solid #dddddd;
+  border: 1px solid #DDDDDD;
   margin: 0 !important;
 }
 
@@ -3976,7 +3947,7 @@
 }
 
 .arcontactus-widget .arcu-forms-container .arcu-form-container .arcu-button.second {
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   border: 1px solid red;
 }
 
@@ -3996,7 +3967,7 @@
   width: 26px;
   height: 26px;
   cursor: pointer;
-  color: #ffffff;
+  color: #FFFFFF;
   background: #787878;
   border-radius: 50%;
   z-index: 1;
@@ -4257,11 +4228,11 @@
   border-left: 2px solid #7eb105;
   margin-bottom: 15px;
   transition: 0.2s all !important;
-  background-color: #fff;
+  background-color: #FFF;
 }
 
 .arcu-menu-item:hover {
-  background-color: #f8f8f8;
+  background-color: #F8F8F8;
 }
 
 .arcu-menu-item:last-child {
@@ -4589,11 +4560,11 @@
 }
 
 .arcontactus-widget .callback-countdown-block .callback-countdown-block-phone .callback-countdown-block-form-group .arcu-form-field::-moz-placeholder {
-  color: #bbbbbb;
+  color: #BBBBBB;
 }
 
 .arcontactus-widget .callback-countdown-block .callback-countdown-block-phone .callback-countdown-block-form-group .arcu-form-field::placeholder {
-  color: #bbbbbb;
+  color: #BBBBBB;
 }
 
 .arcontactus-widget .messangers-block .messangers-list {
@@ -4661,20 +4632,6 @@
   margin-bottom: 0;
 }
 
-.arcontactus-prompt-inner {
-  color: #333;
-  font-size: 14px;
-}
-
-.arcontactus-prompt-close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.arcontactus-prompt-close:hover {
-  background: #717070;
-}
-
 @media (max-width: 428px) {
   .arcontactus-widget.right.arcontactus-message.opened,
   .arcontactus-widget.right.arcontactus-message.open,
@@ -4718,7 +4675,7 @@
 .helpbarfull .helpbar li.item a.link-item {
   display: block;
   font-size: 13px;
-  color: #1e1e1e;
+  color: #1E1E1E;
   font-weight: 500;
   line-height: 1;
   text-decoration: none;
@@ -4760,4 +4717,4 @@
   background-image: url("../../img/mapll.svg");
   background-repeat: no-repeat;
   background-size: contain;
-}/*# sourceMappingURL=footer.css.map */
+}

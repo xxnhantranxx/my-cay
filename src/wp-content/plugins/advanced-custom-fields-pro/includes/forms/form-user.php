@@ -1,13 +1,4 @@
 <?php
-/**
- * @package ACF
- * @author  WP Engine
- *
- * © 2026 Advanced Custom Fields (ACF®). All rights reserved.
- * "ACF" is a trademark of WP Engine.
- * Licensed under the GNU General Public License v2 or later.
- * https://www.gnu.org/licenses/gpl-2.0.html
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
@@ -31,6 +22,7 @@ if ( ! class_exists( 'ACF_Form_User' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function __construct() {
 
 			// enqueue
@@ -63,6 +55,7 @@ if ( ! class_exists( 'ACF_Form_User' ) ) :
 		 * @param   void
 		 * @return  void
 		 */
+
 		function admin_enqueue_scripts() {
 
 			// bail early if not valid screen
@@ -86,6 +79,7 @@ if ( ! class_exists( 'ACF_Form_User' ) ) :
 		 * @param   void
 		 * @return  void
 		 */
+
 		function login_form_register() {
 
 			// customize action prefix so that "admin_head" = "login_head"
@@ -107,6 +101,7 @@ if ( ! class_exists( 'ACF_Form_User' ) ) :
 		 * @param   void
 		 * @return  void
 		 */
+
 		function render_register() {
 
 			// render
@@ -130,6 +125,7 @@ if ( ! class_exists( 'ACF_Form_User' ) ) :
 		 * @param   void
 		 * @return  void
 		 */
+
 		function render_edit( $user ) {
 
 			// add compatibility with front-end user profile edit forms such as bbPress
@@ -158,6 +154,7 @@ if ( ! class_exists( 'ACF_Form_User' ) ) :
 		 * @param   $post_id (int)
 		 * @return  $post_id (int)
 		 */
+
 		function render_new() {
 
 			// Multisite uses a different 'user-new.php' form. Don't render fields here
@@ -187,6 +184,7 @@ if ( ! class_exists( 'ACF_Form_User' ) ) :
 		 * @param   $el (string)
 		 * @return  n/a
 		 */
+
 		function render( $args = array() ) {
 
 			// Allow $_POST data to persist across form submission attempts.
@@ -246,7 +244,7 @@ if ( ! class_exists( 'ACF_Form_User' ) ) :
 
 				// title
 				if ( $field_group['style'] === 'default' ) {
-					echo '<h2>' . acf_esc_html( acf_get_field_group_title( $field_group ) ) . '</h2>';
+					echo '<h2>' . esc_html( $field_group['title'] ) . '</h2>';
 				}
 
 				// render
@@ -270,6 +268,7 @@ if ( ! class_exists( 'ACF_Form_User' ) ) :
 		 * @param   $post_id (int)
 		 * @return  $post_id (int)
 		 */
+
 		function admin_footer() {
 
 			// script
@@ -302,6 +301,7 @@ if ( ! class_exists( 'ACF_Form_User' ) ) :
 		 * @param   $post_id (int)
 		 * @return  $post_id (int)
 		 */
+
 		function save_user( $user_id ) {
 
 			// verify nonce

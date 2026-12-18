@@ -44,8 +44,8 @@ function Faqs($atts, $content)
                     // Loop through rows.
                     while (have_rows($row, 'option')) : the_row();
                         // Load sub field value.
-                        $cau_hoi = get_sub_field($question);
-                        $cau_tra_loi = get_sub_field($answer);
+                        $cau_hoi = get_sub_field($question, 'option');
+                        $cau_tra_loi = get_sub_field($answer, 'option');
                     ?>
                         <div class="_3wuk FaqsItem">
                             <div class="_6gms heading-faq"><?php echo $cau_hoi; ?></div>

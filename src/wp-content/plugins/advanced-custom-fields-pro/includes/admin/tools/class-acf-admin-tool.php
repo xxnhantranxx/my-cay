@@ -1,13 +1,4 @@
 <?php
-/**
- * @package ACF
- * @author  WP Engine
- *
- * © 2026 Advanced Custom Fields (ACF®). All rights reserved.
- * "ACF" is a trademark of WP Engine.
- * Licensed under the GNU General Public License v2 or later.
- * https://www.gnu.org/licenses/gpl-2.0.html
- */
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly
@@ -45,6 +36,7 @@ if ( ! class_exists( 'ACF_Admin_Tool' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function get_name() {
 			return $this->name;
 		}
@@ -61,6 +53,7 @@ if ( ! class_exists( 'ACF_Admin_Tool' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function get_title() {
 			return $this->title;
 		}
@@ -77,6 +70,7 @@ if ( ! class_exists( 'ACF_Admin_Tool' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function get_url() {
 			return acf_get_admin_tool_url( $this->name );
 		}
@@ -93,6 +87,7 @@ if ( ! class_exists( 'ACF_Admin_Tool' ) ) :
 		 * @param   n/a
 		 * @return  boolean
 		 */
+
 		function is_active() {
 			return acf_maybe_get_GET( 'tool' ) === $this->name;
 		}
@@ -108,6 +103,7 @@ if ( ! class_exists( 'ACF_Admin_Tool' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function __construct() {
 
 			// initialize
@@ -126,6 +122,7 @@ if ( ! class_exists( 'ACF_Admin_Tool' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function initialize() {
 
 			/* do nothing */
@@ -144,6 +141,7 @@ if ( ! class_exists( 'ACF_Admin_Tool' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function load() {
 
 			/* do nothing */
@@ -161,6 +159,7 @@ if ( ! class_exists( 'ACF_Admin_Tool' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function html() {
 		}
 
@@ -176,6 +175,7 @@ if ( ! class_exists( 'ACF_Admin_Tool' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function submit() {
 		}
 	}

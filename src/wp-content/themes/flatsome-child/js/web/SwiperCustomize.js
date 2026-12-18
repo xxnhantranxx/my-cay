@@ -18,12 +18,13 @@
                 effect: 'fade',
                 autoHeight: true,
                 autoplay: {
-                    delay: 10000,
+                    delay: 4000,
                     disableOnInteraction: false,
                 },
                 pagination: {
                     el: '.pagination-home-slider',
                     clickable: true,
+                    dynamicBullets: true,
                 },
                 navigation: {
                     nextEl: '.navigation-next',
@@ -101,6 +102,68 @@
                     1024: {
                         slidesPerView: 4,
                         spaceBetween: 24,
+                    },
+                },
+            }
+        },
+        SliderHot: {
+            selector: '.SlideSliderHot',
+            options: {
+                loop: true,
+                slidesPerView: 2,
+                spaceBetween: 24,
+                grabCursor: true,
+                pagination: {
+                    el: '.pagination-slider-hot',
+                    clickable: true,
+                },
+                // autoplay: {
+                //     delay: 3500,
+                //     disableOnInteraction: false,
+                // },
+                breakpoints: {
+                    320: {
+                        slidesPerView: 1,
+                        spaceBetween: 12,
+                    },
+                    768: {
+                        slidesPerView: 2,
+                        spaceBetween: 20,
+                    },
+                    1024: {
+                        slidesPerView: 2,
+                        spaceBetween: 24,
+                    },
+                },
+            }
+        },
+        ThuVien: {
+            selector: '.SlideThuVien',
+            options: {
+                loop: true,
+                slidesPerView: 6,
+                spaceBetween: 16,
+                grabCursor: true,
+                navigation: {
+                    nextEl: '.cntt-button-thu-vien-next',
+                    prevEl: '.cntt-button-thu-vien-prev',
+                },
+                autoplay: {
+                    delay: 3500,
+                    disableOnInteraction: false,
+                },
+                breakpoints: {
+                    320: {
+                        slidesPerView: 2,
+                        spaceBetween: 10,
+                    },
+                    768: {
+                        slidesPerView: 4,
+                        spaceBetween: 14,
+                    },
+                    1024: {
+                        slidesPerView: 6,
+                        spaceBetween: 16,
                     },
                 },
             }
@@ -292,15 +355,15 @@
             }
         },
         QuyTrinh: {
-            selector: '.QuyTrinh',
+            selector: '.QuyTrinh ',
             options: {
-                loop: true, // Bật chế độ vòng lặp vô hạn
-                slidesPerView: 1.2,
-                spaceBetween: 16,
+                loop: false, // Bật chế độ vòng lặp vô hạn
+                slidesPerView: 1,
+                // spaceBetween: 16,
                 // slidesPerGroup: 3,
                 navigation: {
-                    nextEl: ".QuyTrinh .cntt-button-next",
-                    prevEl: ".QuyTrinh .cntt-button-prev",
+                    nextEl: ".cntt-button-next",
+                    prevEl: ".cntt-button-prev",
                 },
                 grabCursor: true,
                 // autoplay: {
@@ -313,76 +376,9 @@
                 //     clickable: true,
                 // },
                 breakpoints: {
-                    768: {
-                        slidesPerView: 2.8,
-                        spaceBetween: 16,
+                    320: {
+                        slidesPerView: 1.5,
                     },
-                },
-                on: {
-                    init: function (swiper) {
-                        updateQuyTrinhPagination(swiper);
-                    },
-                    slideChange: function (swiper) {
-                        updateQuyTrinhPagination(swiper);
-                    },
-                    resize: function (swiper) {
-                        updateQuyTrinhPagination(swiper);
-                    }
-                }
-            }
-        },
-        QuyTrinhDichVu: {
-            selector: '.QuyTrinhDichVu',
-            options: {
-                loop: false,
-                slidesPerView: 1.6,
-                spaceBetween: 16,
-                grabCursor: true,
-                breakpoints: {
-                    768: {
-                        slidesPerView: 2,
-                        spaceBetween: 20,
-                    },
-                    1024: {
-                        slidesPerView: 4,
-                        spaceBetween: 24,
-                    },
-                    1200: {
-                        slidesPerView: 5,
-                        spaceBetween: 24,
-                    },
-                },
-            }
-        },
-        MainListBlogs: {
-            selector: '.MainListBlogsSlide',
-            options: {
-                slidesPerView: 1,
-                loop: true,
-                grabCursor: true,
-                spaceBetween: 20,
-                // autoplay: {
-                //     delay: 3000,
-                //     disableOnInteraction: false,
-                // },
-                navigation: {
-                    nextEl: ".cntt-button-main-list-blogs-next",
-                    prevEl: ".cntt-button-main-list-blogs-prev",
-                },
-            }
-        },
-        PartnerTab: {
-            selector: '.swiper-partner-tab',
-            options: {
-                slidesPerView: 2,
-                loop: true,
-                grabCursor: true,
-                spaceBetween: 20,
-                autoplay: {
-                    delay: 3000,
-                    disableOnInteraction: false,
-                },
-                breakpoints: {
                     768: {
                         slidesPerView: 3,
                     },
@@ -395,118 +391,116 @@
     };
 
     /**
-     * Cập nhật progress bar và phân trang cho QuyTrinh slider
-     */
-    function updateQuyTrinhPagination(swiper) {
-        if (!swiper || !swiper.el) return;
-        const container = swiper.el.querySelector('.quytrinh-pagination-container');
-        if (!container) return;
-
-        const fillEl = container.querySelector('.quytrinh-progress-fill');
-        const fractionEl = container.querySelector('.quytrinh-fraction');
-
-        // Đếm số lượng slide gốc (loại bỏ các slide nhân bản do chế độ loop tạo ra)
-        const originalSlides = swiper.el.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate)');
-        const total = originalSlides.length;
-        if (total === 0) return;
-
-        // Dùng realIndex thay cho activeIndex để lấy đúng chỉ số slide gốc không tính slide clone khi loop
-        const current = (swiper.realIndex !== undefined ? swiper.realIndex : (swiper.activeIndex || 0)) + 1;
-
-        // Cập nhật thanh tiến trình (progress bar fill)
-        if (fillEl) {
-            const percent = (current / total) * 100;
-            fillEl.style.width = `${percent}%`;
-        }
-
-        // Cập nhật text số trang (ví dụ: 3/5)
-        if (fractionEl) {
-            fractionEl.textContent = `${current}/${total}`;
-        }
-    }
-
-    /**
      * Kiểm tra xem có đang trong UX Builder không
      */
     function isUXBuilder() {
-        return window.self !== window.top &&
-            (document.querySelector('#ux-builder') !== null ||
+        return (
+            document.body.classList.contains('ux-builder-iframe') ||
+            window.location.search.includes('uxb_iframe') ||
+            typeof window.UxBuilder !== 'undefined' ||
+            (window.self !== window.top && (
+                document.querySelector('#ux-builder') !== null ||
                 window.location.href.includes('uxbuilder') ||
-                document.body.classList.contains('uxbuilder'));
+                document.body.classList.contains('uxbuilder')
+            ))
+        );
     }
 
     /**
-     * Khởi tạo một slider cụ thể
+     * Chuẩn hoá jQuery object / DOM element về DOM node
      */
-    function initSlider(name, config) {
-        const element = document.querySelector(config.selector);
-        if (!element) return;
+    function unwrapElement(root) {
+        if (!root) return document;
+        return root[0] && typeof root[0].querySelectorAll === 'function' ? root[0] : root;
+    }
 
-        // Kiểm tra xem có wrapper không (cần thiết cho Swiper)
-        const wrapper = element.querySelector('.swiper-wrapper');
-        if (!wrapper) {
-            // Nếu không có wrapper, tạo một wrapper rỗng trong UX Builder
-            const inUXBuilder = isUXBuilder();
-            if (inUXBuilder) {
-                const tempWrapper = document.createElement('div');
-                tempWrapper.className = 'swiper-wrapper';
-                element.appendChild(tempWrapper);
-            } else {
-                return;
-            }
+    /**
+     * Khởi tạo một slider cụ thể trong phạm vi root
+     */
+    function initSlider(name, config, root = document) {
+        if (typeof Swiper === 'undefined') return;
+
+        const selector = config.selector.trim();
+        const scope = unwrapElement(root);
+        if (typeof scope.querySelectorAll !== 'function') return;
+
+        const elements = [];
+        if (scope !== document && scope.matches?.(selector)) {
+            elements.push(scope);
         }
+        scope.querySelectorAll(selector).forEach(el => {
+            if (!elements.includes(el)) elements.push(el);
+        });
 
-        // Trong UX Builder, cho phép khởi tạo ngay cả khi không có slides
-        // Ngoài UX Builder, yêu cầu phải có slides
-        const hasSlides = element.querySelector('.swiper-slide');
+        if (!elements.length) return;
+
         const inUXBuilder = isUXBuilder();
 
-        if (!inUXBuilder && !hasSlides) return;
+        elements.forEach((element, index) => {
+            // Tránh destroy/recreate liên tục nếu Swiper trên element vẫn đang hoạt động
+            if (element.swiper && !element.swiper.destroyed) {
+                element.swiper.update();
+                return;
+            }
 
-        // Destroy instance cũ nếu tồn tại
-        if (swiperInstances[name]?.destroy) {
-            swiperInstances[name].destroy(true, true);
-        }
-
-        try {
-            const swiperInstance = new Swiper(config.selector, config.options);
-            swiperInstances[name] = swiperInstance;
-            console.log(`${name} đã được khởi tạo`);
-
-            if (name === 'HomeSlider') {
-                const autoplayProgress = element.querySelector('.autoplay-progress');
-                if (autoplayProgress) {
-                    // Clone để loại bỏ các event listener cũ tránh trùng lặp khi re-init
-                    const newProgress = autoplayProgress.cloneNode(true);
-                    autoplayProgress.replaceWith(newProgress);
-
-                    newProgress.addEventListener('click', () => {
-                        const icon = newProgress.querySelector('.pause-icon i');
-                        if (swiperInstance.autoplay.running) {
-                            swiperInstance.autoplay.stop();
-                            if (icon) {
-                                icon.className = 'fa-solid fa-play';
-                            }
-                        } else {
-                            swiperInstance.autoplay.start();
-                            if (icon) {
-                                icon.className = 'fa-solid fa-pause';
-                            }
-                        }
-                    });
+            const wrapper = element.querySelector('.swiper-wrapper');
+            if (!wrapper) {
+                if (inUXBuilder) {
+                    const tempWrapper = document.createElement('div');
+                    tempWrapper.className = 'swiper-wrapper';
+                    element.appendChild(tempWrapper);
+                } else {
+                    return;
                 }
             }
-        } catch (error) {
-            console.error(`Lỗi khi khởi tạo ${name}:`, error);
-        }
+
+            const hasSlides = element.querySelector('.swiper-slide');
+            if (!inUXBuilder && !hasSlides) return;
+
+            const options = inUXBuilder
+                ? Object.assign({}, config.options, { observer: true, observeParents: true })
+                : config.options;
+
+            const instanceKey = index === 0 ? name : `${name}_${index}`;
+            if (swiperInstances[instanceKey]?.destroy && swiperInstances[instanceKey].el !== element) {
+                swiperInstances[instanceKey].destroy(true, true);
+            }
+
+            try {
+                swiperInstances[instanceKey] = new Swiper(element, options);
+            } catch (error) {
+                console.error(`Lỗi khi khởi tạo ${name}:`, error);
+            }
+        });
+    }
+
+    /**
+     * Destroy Swiper khi UX Builder gỡ bỏ element khỏi DOM
+     */
+    function destroySlidersIn(root) {
+        const scope = unwrapElement(root);
+        if (!scope || scope === document || typeof scope.querySelectorAll !== 'function') return;
+
+        Object.values(sliderConfigs).forEach(config => {
+            const selector = config.selector.trim();
+            const targets = [];
+            if (scope.matches?.(selector)) targets.push(scope);
+            scope.querySelectorAll(selector).forEach(el => targets.push(el));
+
+            targets.forEach(el => {
+                if (el.swiper && !el.swiper.destroyed) {
+                    el.swiper.destroy(true, true);
+                }
+            });
+        });
     }
 
     /**
      * Khởi tạo tất cả slider
      */
-    function initAllSliders() {
+    function initAllSliders(root = document) {
         Object.keys(sliderConfigs).forEach(name => {
-            initSlider(name, sliderConfigs[name]);
+            initSlider(name, sliderConfigs[name], root);
         });
     }
 
@@ -515,7 +509,25 @@
      */
     function hasSlider(node) {
         return Object.values(sliderConfigs).some(config => {
-            return node.matches?.(config.selector) || node.querySelector?.(config.selector);
+            const selector = config.selector.trim();
+            return node.matches?.(selector) || node.querySelector?.(selector);
+        });
+    }
+
+    let behaviorRegistered = false;
+    function registerFlatsomeBehavior() {
+        if (behaviorRegistered || !window.Flatsome || typeof window.Flatsome.behavior !== 'function') {
+            return;
+        }
+        behaviorRegistered = true;
+        window.Flatsome.behavior('custom-swiper', {
+            attach(context) {
+                const scope = unwrapElement(context);
+                requestAnimationFrame(() => initAllSliders(scope));
+            },
+            detach(context) {
+                destroySlidersIn(context);
+            }
         });
     }
 
@@ -523,43 +535,35 @@
      * Khởi tạo khi DOM ready
      */
     function onReady() {
-        initAllSliders();
+        registerFlatsomeBehavior();
+        initAllSliders(document);
 
-        // MutationObserver để detect khi slider được thêm vào DOM
+        let observerTimer = null;
+        // MutationObserver để detect khi slider được thêm vào DOM (vd: UX Builder / AJAX)
         const observer = new MutationObserver(mutations => {
             const shouldInit = mutations.some(mutation =>
                 Array.from(mutation.addedNodes).some(node =>
                     node.nodeType === 1 && hasSlider(node)
                 )
             );
-            if (shouldInit) setTimeout(initAllSliders, 100);
+            if (shouldInit) {
+                clearTimeout(observerTimer);
+                observerTimer = setTimeout(() => initAllSliders(document), 50);
+            }
         });
 
         observer.observe(document.body, { childList: true, subtree: true });
 
-        // Lắng nghe sự kiện từ UX Builder
-        window.addEventListener('message', event => {
-            if (event.data?.source === 'uxbuilder') {
-                // Retry nhiều lần với delay tăng dần để đảm bảo DOM sẵn sàng
-                setTimeout(initAllSliders, 100);
-                setTimeout(initAllSliders, 300);
-                setTimeout(initAllSliders, 500);
-            }
-        });
-
-        // Thêm observer đặc biệt cho UX Builder - retry khi có thay đổi
-        if (isUXBuilder()) {
-            const uxObserver = new MutationObserver(() => {
-                setTimeout(initAllSliders, 200);
-            });
-            uxObserver.observe(document.body, {
-                childList: true,
-                subtree: true,
-                attributes: true,
-                attributeFilter: ['class']
+        // Lắng nghe sự kiện shortcode của UX Builder (nếu Flatsome.behavior chưa bắt được)
+        if (window.UxBuilder && typeof window.UxBuilder.on === 'function') {
+            window.UxBuilder.on('shortcode-attached', shortcode => {
+                setTimeout(() => initAllSliders(shortcode?.$element || document), 50);
             });
         }
     }
+
+    // Đăng ký sớm nếu Flatsome đã load trước script này
+    registerFlatsomeBehavior();
 
     // Khởi động
     if (document.readyState === 'loading') {

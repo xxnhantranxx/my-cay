@@ -12,7 +12,7 @@ add_ux_builder_shortcode( 'QuyTrinh', array(
         'settings_options' => array(
             'type'    => 'group',
 	        'heading' => __( 'Hướng dẫn', 'flatsome' ),
-            'description' => 'Sửa trong quản trị Tuỳ Chọn > <a target="blank" style="color:#9aa506" href="'.home_url().'/wp-admin/admin.php?page=chuong-trinh-dao-tao">Chương trình đào tạo</a>',
+            'description' => 'Sửa trong quản trị Tuỳ Chọn > <a target="blank" style="color:#9aa506" href="'.home_url().'/wp-admin/admin.php?page=quy-trinh">Quy trình</a>',
             'options' => array(
                 'class' => array(
                     'type' => 'textfield',

@@ -1,13 +1,4 @@
 <?php
-/**
- * @package ACF
- * @author  WP Engine
- *
- * © 2026 Advanced Custom Fields (ACF®). All rights reserved.
- * "ACF" is a trademark of WP Engine.
- * Licensed under the GNU General Public License v2 or later.
- * https://www.gnu.org/licenses/gpl-2.0.html
- */
 
 if ( ! class_exists( 'acf_field_radio' ) ) :
 
@@ -24,6 +15,7 @@ if ( ! class_exists( 'acf_field_radio' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function initialize() {
 
 			// vars
@@ -57,6 +49,7 @@ if ( ! class_exists( 'acf_field_radio' ) ) :
 		 * @param   $field (array) the $field being edited
 		 * @return  n/a
 		 */
+
 		function render_field( $field ) {
 
 			// vars
@@ -65,13 +58,7 @@ if ( ! class_exists( 'acf_field_radio' ) ) :
 				'class'             => 'acf-radio-list',
 				'data-allow_null'   => $field['allow_null'],
 				'data-other_choice' => $field['other_choice'],
-				'role'              => 'radiogroup',
 			);
-
-			// Add aria-labelledby if field has an ID for proper screen reader announcement
-			if ( ! empty( $field['id'] ) ) {
-				$ul['aria-labelledby'] = $field['id'] . '-label';
-			}
 
 			// append to class
 			$ul['class'] .= ' ' . ( $field['layout'] == 'horizontal' ? 'acf-hl' : 'acf-bl' );
@@ -187,6 +174,7 @@ if ( ! class_exists( 'acf_field_radio' ) ) :
 		 *
 		 * @param   $field  - an array holding all the field's data
 		 */
+
 		function render_field_settings( $field ) {
 			// Encode choices (convert from array).
 			$field['choices'] = acf_encode_choices( $field['choices'] );
@@ -313,6 +301,7 @@ if ( ! class_exists( 'acf_field_radio' ) ) :
 		 *
 		 * @return  $field - the modified field
 		 */
+
 		function update_field( $field ) {
 
 			// decode choices (convert to array)
@@ -337,6 +326,7 @@ if ( ! class_exists( 'acf_field_radio' ) ) :
 		 *
 		 * @return  $value - the modified value
 		 */
+
 		function update_value( $value, $post_id, $field ) {
 
 			// bail early if no value (allow 0 to be saved)
@@ -366,14 +356,6 @@ if ( ! class_exists( 'acf_field_radio' ) ) :
 					// sanitize (remove tags)
 					$value = sanitize_text_field( $value );
 
-					/** This filter is documented in includes/fields/class-acf-field-select.php */
-					$max = (int) apply_filters( 'acf/fields/max_appended_choices', 1000, $field, $post_id );
-
-					// bail if the cap is reached; the normalized value still saves
-					if ( count( $field['choices'] ) >= $max ) {
-						return $value;
-					}
-
 					// update $field
 					$field['choices'][ $value ] = $value;
 
@@ -400,6 +382,7 @@ if ( ! class_exists( 'acf_field_radio' ) ) :
 		 *
 		 * @return  $value - the value to be saved in te database
 		 */
+
 		function load_value( $value, $post_id, $field ) {
 
 			// must be single value
@@ -422,6 +405,7 @@ if ( ! class_exists( 'acf_field_radio' ) ) :
 		 * @param   $field (array)
 		 * @return  $field
 		 */
+
 		function translate_field( $field ) {
 
 			return acf_get_field_type( 'select' )->translate_field( $field );
@@ -441,6 +425,7 @@ if ( ! class_exists( 'acf_field_radio' ) ) :
 		 *
 		 * @return  $value (mixed) the modified value
 		 */
+
 		function format_value( $value, $post_id, $field ) {
 
 			return acf_get_field_type( 'select' )->format_value( $value, $post_id, $field );
@@ -471,17 +456,6 @@ if ( ! class_exists( 'acf_field_radio' ) ) :
 			}
 
 			return $schema;
-		}
-
-		/**
-		 * Returns an array of JSON-LD Property output types that are supported by this field type.
-		 *
-		 * @since 6.8
-		 *
-		 * @return string[]
-		 */
-		public function get_jsonld_output_types(): array {
-			return array( 'Text' );
 		}
 	}
 

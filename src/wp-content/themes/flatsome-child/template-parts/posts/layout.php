@@ -10,6 +10,7 @@ do_action('flatsome_before_blog');
 ?>
 
 <?php get_header(); ?>
+<?php echo do_shortcode('[block id="banner-goc-tu-van"]'); ?>
 <section class="section MainVideosArchive">
     <div class="section-bg fill"></div>
     <div class="section-content relative">
@@ -67,4 +68,6 @@ do_action('flatsome_before_blog');
         </div>
     </div>
 </section>
+<?php echo do_shortcode('[block id="cam-nhan-khach-hang"]'); ?>
+<?php echo do_shortcode('[block id="form-tin-tuc"]'); ?>
 <?php get_footer(); ?>

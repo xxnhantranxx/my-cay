@@ -4,7 +4,7 @@
 $link_img = home_url().'/wp-content/themes/flatsome-child/img/admin/icon-builder/button.svg';
 add_ux_builder_shortcode( 'ButtonBFF', array(
     'name'      => __('Button BFF'),
-    'category'  => __('Bio'),
+    'category'  => __('BFF'),
     'priority'  => 4,
     'thumbnail' =>  $link_img,
     'overlay'   => true,

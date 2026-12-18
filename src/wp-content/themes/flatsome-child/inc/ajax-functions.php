@@ -5,42 +5,24 @@
 
 // Đăng ký script cho tính năng live search
 function register_live_search_scripts() {
-    wp_enqueue_script('live-search', get_stylesheet_directory_uri() . '/js/web/LiveSearch.js', array('jquery'), '1.0', true);
+    wp_enqueue_script('live-search', get_stylesheet_directory_uri() . '/js/web/LiveSearch.js', array('jquery'), '1.1', true);
     
-    // Truyền biến AJAX URL và nonce vào JavaScript
-    wp_localize_script('live-search', 'ajax_object', array(
+    // Truyền biến AJAX URL và home URL vào JavaScript (tên riêng để tránh xung đột với ajax_object khác)
+    wp_localize_script('live-search', 'live_search_object', array(
         'ajax_url' => admin_url('admin-ajax.php'),
-        'nonce' => wp_create_nonce('live_search_nonce'),
         'home_url' => home_url()
     ));
 }
 add_action('wp_enqueue_scripts', 'register_live_search_scripts');
 
 /**
- * Xử lý AJAX cho live search post, page, album
+ * Xử lý AJAX cho live search post, page, album (public read-only endpoint)
  */
 function live_search_products_handler() {
     // Ghi log để debug (chỉ khi WP_DEBUG bật)
     if (defined('WP_DEBUG') && WP_DEBUG) {
         error_log('Live Search AJAX - Request received: ' . print_r($_POST, true));
     }
-    
-    // Kiểm tra nonce bảo mật - sử dụng verify_nonce để có thể xử lý lỗi
-    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'live_search_nonce')) {
-        // Ghi log lỗi nonce
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            error_log('Live Search AJAX - Nonce verification failed');
-            error_log('Received nonce: ' . (isset($_POST['nonce']) ? $_POST['nonce'] : 'missing'));
-        }
-        wp_send_json_error(array(
-            'message' => 'Nonce verification failed. Please refresh the page and try again.',
-            'error_code' => 'invalid_nonce'
-        ), 403);
-        return;
-    }
-    
-    // Action đã được đăng ký cho cả logged in và nopriv users
-    // Không cần kiểm tra quyền ở đây
     
     // Lấy từ khóa tìm kiếm
     if (!isset($_POST['query'])) {
@@ -51,10 +33,11 @@ function live_search_products_handler() {
         return;
     }
     
-    $query = sanitize_text_field($_POST['query']);
+    $query = sanitize_text_field(wp_unslash($_POST['query']));
+    $query_length = function_exists('mb_strlen') ? mb_strlen($query, 'UTF-8') : strlen($query);
     
     // Kiểm tra nếu từ khóa tìm kiếm rỗng hoặc ít hơn 2 ký tự
-    if (empty($query) || strlen($query) < 2) {
+    if (empty($query) || $query_length < 2) {
         wp_send_json_success(array(
             'found' => 0,
             'products' => array(),

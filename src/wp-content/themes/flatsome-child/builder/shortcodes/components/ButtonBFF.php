@@ -12,7 +12,6 @@ function ButtonBFF($atts, $content)
 <div class="ButtonBFF">
     <a href="<?php echo $link; ?>" class="button button-bff <?php echo $class; ?>">
         <span class="_7vko"><?php echo $title; ?></span>
-        <i class="fa-regular fa-arrow-right"></i>
     </a>
 </div>
 <?php

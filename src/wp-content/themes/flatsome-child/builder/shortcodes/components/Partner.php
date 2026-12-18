@@ -14,9 +14,9 @@ function Partner($atts)
         $partners = array();
         while (have_rows('partner', 'option')) : the_row();
             $partners[] = array(
-                'name' => get_sub_field('name_partner'),
-                'image' => get_sub_field('image_logo_partner'),
-                'url' => get_sub_field('url_partner'),
+                'name' => get_sub_field('name_partner', 'option'),
+                'image' => get_sub_field('image_logo_partner', 'option'),
+                'url' => get_sub_field('url_partner', 'option'),
             );
         endwhile;
         

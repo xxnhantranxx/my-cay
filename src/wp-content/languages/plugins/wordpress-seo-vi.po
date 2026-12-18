@@ -719,16 +719,16 @@ msgstr "Kích hoạt %s"
 msgid "Get help activating your subscription"
 msgstr "Nhận trợ giúp kích hoạt đăng ký của bạn"
 
+#. translators: %s: expands to 'Yoast SEO Premium'.
+#: src/integrations/admin/workouts-integration.php:302
+msgid "Renew %s"
+msgstr "Gia hạn %s"
+
 #. translators: 1: expands to 'Yoast SEO Premium', 2: Link start tag to the
 #. page to update Premium, 3: Link closing tag.
 #: src/integrations/admin/workouts-integration.php:237
 msgid "It looks like you’re running an outdated and unactivated version of %1$s, please activate your subscription in %2$sMyYoast%3$s and update to the latest version (at least 17.7) to gain access to our updated workouts section."
 msgstr "Có vẻ như bạn đang chạy một phiên bản %1$s lỗi thời và không hoạt động, vui lòng kích hoạt đăng ký của bạn trong %2$sMyYoast%3$s và cập nhật lên phiên bản mới nhất (ít nhất là 17.7) để có quyền truy cập vào phần tập luyện cập nhật của chúng tôi."
-
-#. translators: %s: expands to 'Yoast SEO Premium'.
-#: src/integrations/admin/workouts-integration.php:302
-msgid "Renew %s"
-msgstr "Gia hạn %s"
 
 #. translators: %s: expands to 'Yoast SEO Premium'.
 #: src/integrations/admin/workouts-integration.php:206

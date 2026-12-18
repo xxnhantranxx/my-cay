@@ -52,3 +52,24 @@ add_filter( 'pre_option_acf_pro_license_status', function () {
 		'next_check'              => time() + YEAR_IN_SECONDS,
 	);
 } );
+
+/**
+ * Ẩn Notice `_load_textdomain_just_in_time` trên WordPress 6.7+ khi bật WP_DEBUG
+ * do các plugin bản cũ (như ACF PRO 6.2.7, WooCommerce) nạp textdomain trước hook `init`.
+ *
+ * Tránh việc PHP in Notice ra output sớm làm phát sinh hàng loạt cảnh báo
+ * `Cannot modify header information - headers already sent`.
+ */
+add_filter( 'doing_it_wrong_trigger_error', function ( $trigger, $function_name, $message ) {
+	if ( '_load_textdomain_just_in_time' !== $function_name ) {
+		return $trigger;
+	}
+
+	foreach ( array( 'acf', 'woocommerce' ) as $domain ) {
+		if ( false !== strpos( $message, '<code>' . $domain . '</code>' ) ) {
+			return false;
+		}
+	}
+
+	return $trigger;
+}, 10, 3 );

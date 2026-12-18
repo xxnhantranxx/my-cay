@@ -2,12 +2,10 @@
 function BannerWebsite($atts, $content)
 {
     extract(shortcode_atts(array(
-        'type' => 'image',
         'img' => '',
-        'video' => '',
         'class' => '',
     ), $atts));
-    if (empty($img) && empty($video)) {
+    if (empty($img)) {
         return '<div class="uxb-no-content uxb-image">Upload Image...</div>';
     }
     ob_start();
@@ -15,11 +13,7 @@ function BannerWebsite($atts, $content)
     <div class="BannerWebsite <?php echo $class; ?>">
         <div class="banner-view">
             <div class="image-bn">
-                <?php if ($type == 'image') { ?>
-                    <img src="<?php echo wp_get_attachment_image_url($img,'full'); ?>">
-                <?php } elseif ($type == 'video') { ?>
-                    <video autoplay muted loop playsinline src="<?php echo $video; ?>"></video>
-                <?php } ?>
+                <img src="<?php echo wp_get_attachment_image_url($img,'full'); ?>">
             </div>
         </div>
         <div class="content-banner">

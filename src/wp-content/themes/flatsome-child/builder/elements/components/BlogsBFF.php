@@ -9,12 +9,6 @@ add_ux_builder_shortcode('BlogsBFF', array(
     'wrap'   => false,
     'inline' => true,
     'options'   => array(
-        'heading' => array(
-            'type' => 'textfield',
-            'heading' => __( 'Tiêu đề' ),
-            'full_width' => true,
-            'default' => '',
-        ),
         'cat' => array(
             'type' => 'select',
             'heading' => 'Danh mục',

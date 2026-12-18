@@ -24,10 +24,10 @@ function GoiMakeUp($atts)
                     // Loop through rows.
                     while (have_rows('MakeUp', 'option')) : the_row();
                         // Load sub field value.
-                        $NameMakeUp = get_sub_field('NameMakeUp');
-                        $DescriptionMakeUp = get_sub_field('DescriptionMakeUp');
-                        $PriceMakeUp = get_sub_field('PriceMakeUp');
-                        $ContentMakeUp = get_sub_field('ContentMakeUp');
+                        $NameMakeUp = get_sub_field('NameMakeUp', 'option');
+                        $DescriptionMakeUp = get_sub_field('DescriptionMakeUp', 'option');
+                        $PriceMakeUp = get_sub_field('PriceMakeUp', 'option');
+                        $ContentMakeUp = get_sub_field('ContentMakeUp', 'option');
                     ?>
                         <div class="swiper-slide GoiMakeUpItem">
                             <div class="_8qpl">

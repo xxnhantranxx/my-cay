@@ -22,12 +22,12 @@ function ThueTrangPhuc($atts, $content)
                     // Loop through rows.
                     while (have_rows('ThueTrangPhuc', 'option')) : the_row();
                         // Load sub field value.
-                        $AnhTrangPhuc = get_sub_field('AnhTrangPhuc');
-                        $TenGoiThueTrangPhuc = get_sub_field('TenGoiThueTrangPhuc');
-                        $DesciptionTrangPhuc = get_sub_field('DesciptionTrangPhuc');
-                        $GiaGoiTrangPhuc = get_sub_field('GiaGoiTrangPhuc');
-                        $PricePerDay = get_sub_field('PricePerDay');
-                        $DetailsTrangPhuc = get_sub_field('DetailsTrangPhuc');
+                        $AnhTrangPhuc = get_sub_field('AnhTrangPhuc', 'option');
+                        $TenGoiThueTrangPhuc = get_sub_field('TenGoiThueTrangPhuc', 'option');
+                        $DesciptionTrangPhuc = get_sub_field('DesciptionTrangPhuc', 'option');
+                        $GiaGoiTrangPhuc = get_sub_field('GiaGoiTrangPhuc', 'option');
+                        $PricePerDay = get_sub_field('PricePerDay', 'option');
+                        $DetailsTrangPhuc = get_sub_field('DetailsTrangPhuc', 'option');
                     ?>
                         <div class="swiper-slide PackageItem">
                             <div class="AnhTrangPhuc"><img src="<?php echo $AnhTrangPhuc; ?>"></div>

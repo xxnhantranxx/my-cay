@@ -1,14 +1,14 @@
 <?php
-/**
- * @package ACF
- * @author  WP Engine
- *
- * © 2026 Advanced Custom Fields (ACF®). All rights reserved.
- * "ACF" is a trademark of WP Engine.
- * Licensed under the GNU General Public License v2 or later.
- * https://www.gnu.org/licenses/gpl-2.0.html
- */
 
+/**
+ * ACF Comment Form Class
+ *
+ * All the logic for adding fields to comments
+ *
+ * @class       acf_form_comment
+ * @package     ACF
+ * @subpackage  Forms
+ */
 if ( ! class_exists( 'acf_form_comment' ) ) :
 
 	class acf_form_comment {
@@ -24,6 +24,7 @@ if ( ! class_exists( 'acf_form_comment' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function __construct() {
 
 			// actions
@@ -50,6 +51,7 @@ if ( ! class_exists( 'acf_form_comment' ) ) :
 		 * @param   n/a
 		 * @return  (boolean)
 		 */
+
 		function validate_page() {
 
 			// global
@@ -76,6 +78,7 @@ if ( ! class_exists( 'acf_form_comment' ) ) :
 		 * @param   n/a
 		 * @return  n/a
 		 */
+
 		function admin_enqueue_scripts() {
 
 			// validate page
@@ -102,6 +105,7 @@ if ( ! class_exists( 'acf_form_comment' ) ) :
 		 * @param   $comment (object)
 		 * @return  n/a
 		 */
+
 		function edit_comment( $comment ) {
 
 			// vars
@@ -148,7 +152,7 @@ if ( ! class_exists( 'acf_form_comment' ) ) :
 
 					?>
 					<div id="acf-<?php echo esc_attr( $field_group['ID'] ); ?>" class="stuffbox">
-						<h3 class="hndle"><?php echo acf_esc_html( acf_get_field_group_title( $field_group ) ); ?></h3>
+						<h3 class="hndle"><?php echo esc_html( $field_group['title'] ); ?></h3>
 						<div class="inside">
 							<?php acf_render_fields( $fields, $post_id, 'div', $field_group['instruction_placement'] ); ?>
 							<script type="text/javascript">
@@ -173,6 +177,7 @@ if ( ! class_exists( 'acf_form_comment' ) ) :
 		 * @param   $post_id (int)
 		 * @return  $post_id (int)
 		 */
+
 		function comment_form_field_comment( $html ) {
 
 			// global
@@ -236,6 +241,7 @@ if ( ! class_exists( 'acf_form_comment' ) ) :
 		 * @param   comment_id (int)
 		 * @return  n/a
 		 */
+
 		function save_comment( $comment_id ) {
 
 			// bail early if not valid nonce
@@ -265,6 +271,7 @@ if ( ! class_exists( 'acf_form_comment' ) ) :
 		 * @param   $post_id (int)
 		 * @return  $post_id (int)
 		 */
+
 		function admin_footer() {
 
 			?>

@@ -6,7 +6,7 @@ function BlogsBFF($atts)
         'cat' => '',
         'offset' => 0,
         'count' => 8,
-        'heading' => '',
+        'link' => '',
     ), $atts));
     ob_start();
 
@@ -23,9 +23,6 @@ function BlogsBFF($atts)
     }
 ?>
 <div class="BlogsBFF">
-    <div class="_8hkb">
-        <h2 class="title-news"><?php echo $heading; ?></h2>
-    </div>
     <div class="MainListBlogs">
         <?php
             $args = array(
@@ -44,23 +41,33 @@ function BlogsBFF($atts)
                 'orderby' => 'date',
             );
             $the_query = new WP_Query($args);
+
+            // The Loop
             if ($the_query->have_posts()) :
-                while ($the_query->have_posts()) : $the_query->the_post();?>
-        <div class="item-blogs box-vertical">
+                while ($the_query->have_posts()) : $the_query->the_post(); ?>
+
+        <div class="item-blogs">
             <div class="box-image">
                 <a href="<?php the_permalink(); ?>" class="block">
                     <?php the_post_thumbnail('full', array('class' => 'img-fluid')); ?>
                 </a>
+                <div class="post-date">
+                    <span class="post-date-day"><?php echo get_the_date('d'); ?></span>
+                    <span class="post-date-month"><?php echo get_the_date('m/Y'); ?></span>
+                </div>
             </div>
             <div class="box-text">
-                <div class="post-date">
-                    <i class="fa-light fa-calendar-days"></i>
-                    <span class="date"><?php echo get_the_date('d/m/Y'); ?></span>
-                </div>
                 <div class="post-title">
-                    <a href="<?php the_permalink(); ?>" class="title textLine-4"><?php the_title(); ?></a>
+                    <a href="<?php the_permalink(); ?>" class="title textLine-2"><?php the_title(); ?></a>
+                </div>
+                <div class="post-content">
+                    <p class="textLine-2"><?php echo get_the_excerpt(); ?></p>
                 </div>
             </div>
+            <a href="<?php the_permalink(); ?>" class="read-more">
+                <span>Xem thêm</span>
+                <i class="fa-light fa-arrow-right-long"></i>
+            </a>
         </div>
         <?php
                 endwhile;

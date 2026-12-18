@@ -4,7 +4,7 @@
 $link_img = home_url().'/wp-content/themes/flatsome-child/img/admin/icon-builder/image_box.svg';
 add_ux_builder_shortcode( 'CardOverView', array(
     'name'      => __('Card Over View'),
-    'category'  => __('Bio'),
+    'category'  => __('BFF'),
     'priority'  => 2,
     'thumbnail' =>  $link_img,
     'overlay'   => true,
@@ -18,12 +18,6 @@ add_ux_builder_shortcode( 'CardOverView', array(
             'type' => 'textfield',
             'full_width' => true,
             'heading' => __('Title'),
-            'default' => ''
-        ),
-        'description' => array(
-            'type' => 'textarea',
-            'full_width' => true,
-            'heading' => __('Description'),
             'default' => ''
         ),
         'link' => array(

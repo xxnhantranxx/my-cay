@@ -52,6 +52,7 @@ add_action('admin_menu', 'remove_unwanted_submenus');
 
 // Xóa menu của Flatsome Panel
 function remove_flatsome_panel_menus() {
+    remove_menu_page('edit.php?post_type=acf');
     remove_menu_page('flatsome-panel');
 }
 add_action('admin_init', 'remove_flatsome_panel_menus');
@@ -65,13 +66,8 @@ add_action('admin_menu', 'hide_woocommerce_menus', 71);
 // Vô hiệu hóa trình chỉnh sửa Gutenberg
 add_filter('use_block_editor_for_post', '__return_false');
 
-/**
- * Chuyển đổi kích thước font chữ của TinyMCE.
- *
- * @param array $initArray
- * @return array
- */
-function modify_tinymce_font_sizes(array $initArray): array {
+// Chuyển đổi kích thước font chữ của TinyMCE
+function modify_tinymce_font_sizes($initArray) {
     $initArray['fontsize_formats'] = "9px 10px 12px 13px 14px 16px 17px 18px 19px 20px 21px 24px 28px 32px 36px";
     return $initArray;
 }
@@ -96,26 +92,12 @@ function customize_admin_bar() {
 }
 add_action('admin_bar_menu', 'customize_admin_bar', 40);
 
-// Bật hỗ trợ SVG và ICO upload
-function enable_svg_and_ico_uploads($file_types) {
+// Bật hỗ trợ SVG upload
+function enable_svg_uploads($file_types) {
     $file_types['svg'] = 'image/svg+xml';
-    $file_types['ico'] = 'image/x-icon';
     return $file_types;
 }
-add_filter('upload_mimes', 'enable_svg_and_ico_uploads');
-
-// Sửa lỗi kiểm tra file type đối với file .ico trên một số phiên bản WordPress
-function fix_ico_filetype_and_ext($data, $file, $filename, $mimes) {
-    if (empty($data['ext'])) {
-        $filetype = wp_check_filetype($filename, $mimes);
-        if ('ico' === $filetype['ext']) {
-            $data['ext'] = 'ico';
-            $data['type'] = 'image/x-icon';
-        }
-    }
-    return $data;
-}
-add_filter('wp_check_filetype_and_ext', 'fix_ico_filetype_and_ext', 10, 4);
+add_action('upload_mimes', 'enable_svg_uploads');
 
 // Vô hiệu hóa bình luận trên bài viết
 function disable_comments() {
@@ -148,3 +130,5 @@ function disable_comments() {
     });
 }
 add_action('init', 'disable_comments');
+
+

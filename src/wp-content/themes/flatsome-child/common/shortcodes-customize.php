@@ -1,17 +1,17 @@
 <?php
-// shortcode Năm
 function SearchButton()
 {
     ob_start();?>
-    <div class="SearchButton">
-        <div class="icon-search-customize" aria-label="Search">
-            <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/icons/icon_search.png" alt="Search" class="search-icon">
-        </div>
-        <div class="content-search">
-            <?php echo get_search_form(); ?>
-        </div>
-	</div>
-    <?php
+<div class="SearchButton">
+    <div class="icon-search-customize" aria-label="Search">
+        <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/icons/icon_search.svg" alt="Search"
+            class="search-icon">
+    </div>
+    <div class="content-search">
+        <?php echo get_search_form(); ?>
+    </div>
+</div>
+<?php
     $contentShortcode = ob_get_contents();
     ob_end_clean();
     return $contentShortcode;
@@ -19,107 +19,199 @@ function SearchButton()
 add_shortcode('SearchButton', 'SearchButton');
 
 
-// Get news widget
-function newsWidget()
+// Language Switcher (GTranslate: VI / EN)
+function LanguageSwitcher()
 {
+    static $assets_rendered = false;
+
+    $vi_link = shortcode_exists('gt-link')
+        ? do_shortcode('[gt-link lang="vi" label="VI" widget_look="lang_codes"]')
+        : '<a href="#" data-gt-lang="vi" class="gt-current-lang notranslate">VI</a>';
+
+    $en_link = shortcode_exists('gt-link')
+        ? do_shortcode('[gt-link lang="en" label="EN" widget_look="lang_codes"]')
+        : '<a href="#" data-gt-lang="en" class="notranslate">EN</a>';
+
+    // Xác định ngôn ngữ mặc định ban đầu từ cấu hình GTranslate
+    $gt_options = get_option('GTranslate');
+    $default_lang = !empty($gt_options['default_language']) ? strtolower($gt_options['default_language']) : 'vi';
+    $initial_label = ($default_lang === 'en') ? 'EN' : 'VI';
+
     ob_start();
-    $args = array(
-        'post_type' => 'post',
-        'post_status' => 'publish',
-        'posts_per_page' => 3,
-    );
-    $the_query = new WP_Query($args);
-?>
-    <div class="wapper-footer-3 widget-sidebar">
-        <div class="block_footer">
-            <ul class="list-blogs">
-                <?php // The Loop
-                if ($the_query->have_posts()) :
-                    while ($the_query->have_posts()) : $the_query->the_post();
-                ?>
-                        <li class="item-post">
-                            <a href="<?php the_permalink(); ?>">
-                                <div class="date-meta">
-                                    <span class="day"><?php the_time('d'); ?></span>
-                                    <span class="month"><?php the_time('M'); ?></span>
-                                </div>
-                                <div class="title-post-footer">
-                                    <div class="cate-show">
-                                        <?php
-                                            $term_list = get_the_terms(get_the_ID(), 'category');
-                                            $types ='';
-                                            foreach($term_list as $tag_name){
-                                                $types .= '<p>'.$tag_name->name.'</p>';
-                                            }
-                                            echo $types;
-                                        ?>
-                                    </div>
-                                    <h2 class="textLine-2"><?php the_title(); ?></h2>
-                                </div>
-                            </a>
-                        </li>
-                <?php
-                    endwhile;
-                endif;
-                // Reset Post Data
-                wp_reset_postdata(); ?>
-            </ul>
-        </div>
-    </div>
-<?php
-    $contentShortcode = ob_get_contents();
-    ob_end_clean();
-    return $contentShortcode;
+    if (!$assets_rendered) :
+        $assets_rendered = true;
+    ?>
+<style>
+.gt-lang-switcher {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    z-index: 99;
 }
-add_shortcode('SC_newsWidget', 'newsWidget');
 
-
-function tagWidgetSidebar()
-{
-    ob_start();?>
-    <div class="wapper-footer-4">
-        <div class="block_footer">
-            <h4 class="title-widget">Tags</h4>
-            <div class="list-tag-footer">
-    <?php
-    $tags = get_tags(array(
-        'orderby' => 'count',
-        'order' => 'DESC',
-        'number' => 10 // Số lượng tags muốn hiển thị
-    ));
-
-    if ($tags) :
-        foreach ($tags as $tag) :
-            echo '<a href="' . get_tag_link($tag->term_id) . '">' . $tag->name . '</a>';
-        endforeach;
-    endif; ?>
-            </div>
-        </div>
-    </div>
-    <?php
-    $contentShortcode = ob_get_contents();
-    ob_end_clean();
-    return $contentShortcode;
+.gt-lang-switcher .gt-lang-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+    height: auto;
+    border: none;
+    background: transparent;
+    color: #F8D18A;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: none;
 }
-add_shortcode('SC_tagWidgetSidebar', 'tagWidgetSidebar');
 
-//Topbar Info
-function TopbarInfo()
-{
-  ob_start(); ?>
-    <ul class="beryl-draw">
-        <li class="_9twx">
-            <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/icons/phone_topbar.png" class="_0xha">
-            <a href="tel:<?php echo get_field('phone_topbar', 'option'); ?>"><?php echo get_field('phone_topbar', 'option'); ?></a>
-        </li>
-        <li class="_9twx">
-            <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/icons/email_icon_topbar.png" class="_0xha">
-            <a href="mailto:<?php echo get_field('email_topbar', 'option'); ?>"><?php echo get_field('email_topbar', 'option'); ?></a>
-        </li>
+.gt-lang-switcher .gt-lang-trigger:hover,
+.gt-lang-switcher .gt-lang-trigger:focus {
+    color: #F8D18A;
+    background: transparent;
+    outline: none;
+    opacity: 0.9;
+}
+
+.gt-lang-switcher .gt-lang-trigger i {
+    color: #F8D18A;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.gt-lang-switcher .gt-lang-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 72px;
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    background: #2b0707;
+    border: 1px solid rgba(248, 209, 138, 0.3);
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    z-index: 9999;
+}
+
+.gt-lang-switcher.is-open .gt-lang-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.gt-lang-switcher .gt-lang-dropdown li {
+    margin: 0;
+    padding: 0;
+}
+
+.gt-lang-switcher .gt-lang-dropdown a {
+    display: block;
+    padding: 6px 14px;
+    color: #F8D18A;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.gt-lang-switcher .gt-lang-dropdown a:hover {
+    background: rgba(248, 209, 138, 0.14);
+    color: #F8D18A;
+}
+
+.gt-lang-switcher .gt-lang-dropdown a.gt-current-lang {
+    font-weight: 700;
+    background: rgba(248, 209, 138, 0.1);
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var switchers = document.querySelectorAll('.gt-lang-switcher');
+    if (!switchers.length) return;
+
+    function syncSwitcherLabel(switcher) {
+        var labelEl = switcher.querySelector('.gt-lang-current');
+        if (!labelEl) return;
+
+        var activeLink = switcher.querySelector('.gt-lang-dropdown a.gt-current-lang');
+        if (activeLink) {
+            var code = (activeLink.getAttribute('data-gt-lang') || '').toUpperCase();
+            if (code === 'VI' || code === 'EN') {
+                labelEl.textContent = code;
+            }
+        }
+    }
+
+    switchers.forEach(function(switcher) {
+        var trigger = switcher.querySelector('.gt-lang-trigger');
+        if (!trigger) return;
+
+        syncSwitcherLabel(switcher);
+
+        trigger.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var isOpen = switcher.classList.contains('is-open');
+            switchers.forEach(function(item) {
+                item.classList.remove('is-open');
+                var btn = item.querySelector('.gt-lang-trigger');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+            });
+            if (!isOpen) {
+                switcher.classList.add('is-open');
+                trigger.setAttribute('aria-expanded', 'true');
+            }
+        });
+
+        switcher.querySelectorAll('.gt-lang-dropdown a[data-gt-lang]').forEach(function(link) {
+            link.addEventListener('click', function() {
+                var langCode = (link.getAttribute('data-gt-lang') || '').toUpperCase();
+                var labelEl = switcher.querySelector('.gt-lang-current');
+                if (labelEl && (langCode === 'VI' || langCode === 'EN')) {
+                    labelEl.textContent = langCode;
+                }
+                switcher.classList.remove('is-open');
+                trigger.setAttribute('aria-expanded', 'false');
+            });
+        });
+    });
+
+    document.addEventListener('click', function(e) {
+        switchers.forEach(function(switcher) {
+            if (!switcher.contains(e.target)) {
+                switcher.classList.remove('is-open');
+                var trigger = switcher.querySelector('.gt-lang-trigger');
+                if (trigger) trigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+    });
+});
+</script>
+<?php endif; ?>
+<div class="gt-lang-switcher notranslate">
+    <button type="button" class="gt-lang-trigger" aria-haspopup="true" aria-expanded="false">
+        <span class="gt-lang-current"><?php echo esc_html($initial_label); ?></span>
+        <i class="fa-light fa-globe" aria-hidden="true"></i>
+    </button>
+    <ul class="gt-lang-dropdown">
+        <li><?php echo $vi_link; ?></li>
+        <li><?php echo $en_link; ?></li>
     </ul>
+</div>
 <?php
-  $contentShortcode = ob_get_contents();
-  ob_end_clean();
-  return $contentShortcode;
+    $contentShortcode = ob_get_contents();
+    ob_end_clean();
+    return $contentShortcode;
 }
-add_shortcode('TopbarInfo', 'TopbarInfo');
+add_shortcode('LanguageSwitcher', 'LanguageSwitcher');

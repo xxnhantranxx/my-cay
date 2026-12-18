@@ -1,11 +1,11 @@
 <?php
 //Elements build
 // name slug image: accordion, block, blog_posts, button, categories, countdown, divider, forms, grid, icon_box, image_box, lightbox, map, message_box, page_title, pages, payment-icons, play, product, row, search, share, section, slider, tabs, text, text_box, title, ux_banner, ux_gallery, ux_html, ux_image
-$link_img = home_url() . '/wp-content/themes/flatsome-child/img/admin/icon-builder/block.svg';
-add_ux_builder_shortcode('HeadingIcon', array(
+$link_img = home_url().'/wp-content/themes/flatsome-child/img/admin/icon-builder/block.svg';
+add_ux_builder_shortcode( 'HeadingIcon', array(
     'name'      => __('Heading Icon'),
-    'category'  => __('Bio'),
-    'priority'  => 2,
+    'category'  => __('BFF'),
+    'priority'  => 12,
     'thumbnail' =>  $link_img,
     'overlay'   => true,
     'options' => array(
@@ -15,11 +15,18 @@ add_ux_builder_shortcode('HeadingIcon', array(
             'heading' => __('Subtitle'),
             'default' => ''
         ),
-        'icon' => array(
-            'type' => 'image',
-            'full_width' => true,
-            'heading' => __('Icon'),
-            'default' => '',
+        'subtitle_color' => array(
+            'type'      => 'colorpicker',
+            'heading'   => __( 'Subtitle Color', 'flatsome' ),
+            'default'   => '',
+            'alpha'     => true,
+            'format'    => 'rgb',
+            'position'  => 'bottom right',
+            'helpers'   => require( __DIR__ . '/../helpers/colors.php' ),
+            'on_change' => array(
+                'selector' => '.subtitle',
+                'style'    => 'color: {{ value }}',
+            ),
         ),
         'title' => array(
             'type' => 'textfield',
@@ -27,11 +34,33 @@ add_ux_builder_shortcode('HeadingIcon', array(
             'heading' => __('Title'),
             'default' => ''
         ),
+        'title_color' => array(
+            'type'      => 'colorpicker',
+            'heading'   => __( 'Title Color', 'flatsome' ),
+            'default'   => '',
+            'alpha'     => true,
+            'format'    => 'rgb',
+            'position'  => 'bottom right',
+            'helpers'   => require( __DIR__ . '/../helpers/colors.php' ),
+            'on_change' => array(
+                'selector' => '.title',
+                'style'    => 'color: {{ value }}',
+            ),
+        ),
         'description' => array(
             'type' => 'textarea',
             'full_width' => true,
             'heading' => __('Description'),
             'default' => ''
+        ),
+        'align' => array(
+            'type'      => 'radio-buttons',
+            'heading'   => __( 'Align', 'flatsome' ),
+            'default'   => '',
+            'options'   => require( __DIR__ . '/../values/align-radios.php' ),
+            'on_change' => array(
+                'style' => 'text-align: {{ value }}',
+            ),
         ),
         'class' => array(
             'type' => 'textfield',
@@ -40,4 +69,4 @@ add_ux_builder_shortcode('HeadingIcon', array(
             'default' => ''
         ),
     ),
-));
+) );

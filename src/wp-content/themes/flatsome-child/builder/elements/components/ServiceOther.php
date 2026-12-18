@@ -2,18 +2,16 @@
 // name slug image: accordion, block, blog_posts, button, categories, countdown, divider, forms, grid, icon_box, image_box, lightbox, map, message_box, page_title, pages, payment-icons, play, product, row, search, share, section, slider, tabs, text, text_box, title, ux_banner, ux_gallery, ux_html, ux_image
 $link_img = home_url().'/wp-content/themes/flatsome-child/img/admin/icon-builder/blog_posts.svg';
 add_ux_builder_shortcode('ServiceOther', array(
-    'type' => 'container',
-    'name'      => __('Dịch vụ khác'),
+    'name'      => __('Menu Nổ bật'),
     'category'  => __('BFF'),
     'priority'  => 7,
     'thumbnail' =>  $link_img,
-    'wrap'   => false,
-    'inline' => true,
+    'overlay' => true,
     'options'   => array(
         'settings_options' => array(
             'type'    => 'group',
             'heading' => __( 'Hướng dẫn', 'flatsome' ),
-            'description' => 'Sửa trong quản trị Tuỳ Chọn > <a target="blank" style="color:#9aa506" href="'.home_url().'/wp-admin/admin.php?page=service-other">Dịch vụ khác</a>',
+            'description' => 'Sửa trong quản trị Tuỳ Chọn > <a target="blank" style="color:#9aa506" href="'.home_url().'/wp-admin/admin.php?page=slider-mon-an">Menu Món Nổi Bật</a>',
             'options' => array(
                 'class' => array(
                     'type' => 'textfield',

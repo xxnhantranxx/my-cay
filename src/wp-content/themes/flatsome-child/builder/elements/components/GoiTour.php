@@ -13,7 +13,7 @@ add_ux_builder_shortcode('GoiTour', array(
         'settings_options' => array(
             'type'    => 'group',
             'heading' => __( 'Hướng dẫn', 'flatsome' ),
-            'description' => 'Sửa trong quản trị Tuỳ Chọn > <a target="blank" style="color:#9aa506" href="'.home_url().'/wp-admin/admin.php?page=ung-dung">Ứng dụng</a>',
+            'description' => 'Sửa trong quản trị Tuỳ Chọn > <a target="blank" style="color:#9aa506" href="'.home_url().'/wp-admin/admin.php?page=goi-tour">Gói Tour</a>',
             'options' => array(
                 'class' => array(
                     'type' => 'textfield',

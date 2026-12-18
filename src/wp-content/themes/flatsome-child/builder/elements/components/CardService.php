@@ -4,20 +4,20 @@
 $link_img = home_url().'/wp-content/themes/flatsome-child/img/admin/icon-builder/image_box.svg';
 add_ux_builder_shortcode( 'CardService', array(
     'name'      => __('Card Service'),
-    'category'  => __('Bio'),
+    'category'  => __('BFF'),
     'priority'  => 3,
     'thumbnail' =>  $link_img,
     'overlay'   => true,
     'options' => array(
+        'img' => array(
+            'type' => 'image',
+            'heading' => __('Image'),
+            'default' => ''
+        ),
         'title' => array(
             'type' => 'textfield',
             'full_width' => true,
             'heading' => __('Title'),
-            'default' => ''
-        ),
-        'img' => array(
-            'type' => 'image',
-            'heading' => __('Image'),
             'default' => ''
         ),
         'description' => array(
@@ -30,11 +30,6 @@ add_ux_builder_shortcode( 'CardService', array(
             'type' => 'textarea',
             'full_width' => true,
             'heading' => __('Link'),
-            'default' => ''
-        ),
-        'class' => array(
-            'type' => 'textfield',
-            'heading' => __('Class'),
             'default' => ''
         ),
     ),

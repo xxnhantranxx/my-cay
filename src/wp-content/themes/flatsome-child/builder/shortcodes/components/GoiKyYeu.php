@@ -17,13 +17,13 @@ function GoiKyYeu($atts, $content)
                 // Loop through rows.
                 while (have_rows('YearBook', 'option')) : the_row();
                     // Load sub field value.
-                    $ClassYearBook = get_sub_field('ClassYearBook');
-                    $NameYearBook = get_sub_field('NameYearBook');
-                    $DescriptionYearBook = get_sub_field('DescriptionYearBook');
-                    $PriceYearBook = get_sub_field('PriceYearBook');
-                    $PricePerPersion = get_sub_field('PricePerPersion');
-                    $HightlightYearBook = get_sub_field('HightlightYearBook');
-                    $ImageDetailYearBook = get_sub_field('ImageDetailYearBook');
+                    $ClassYearBook = get_sub_field('ClassYearBook', 'option');
+                    $NameYearBook = get_sub_field('NameYearBook', 'option');
+                    $DescriptionYearBook = get_sub_field('DescriptionYearBook', 'option');
+                    $PriceYearBook = get_sub_field('PriceYearBook', 'option');
+                    $PricePerPersion = get_sub_field('PricePerPersion', 'option');
+                    $HightlightYearBook = get_sub_field('HightlightYearBook', 'option');
+                    $ImageDetailYearBook = get_sub_field('ImageDetailYearBook', 'option');
                 ?>
                     <div class="PackageItem <?php if ($HightlightYearBook): ?>highlight<?php endif; ?>">
                         <div class="ClassYearBook"><?php echo $ClassYearBook; ?></div>
@@ -41,7 +41,7 @@ function GoiKyYeu($atts, $content)
                                 <ul>
                                     <?php
                                     while (have_rows('hạng_mục', 'option')) : the_row();
-                                        $DauMuc = get_sub_field('DauMuc');
+                                        $DauMuc = get_sub_field('DauMuc', 'option');
                                     ?>
                                         <li><?php echo $DauMuc; ?></li>
                                     <?php endwhile; ?>

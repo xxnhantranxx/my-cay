@@ -1,4 +1,4 @@
-# =========================
+ # =========================
 # WordPress Core (Docker tự bung khi chạy docker compose up -d)
 # =========================
 /*.php

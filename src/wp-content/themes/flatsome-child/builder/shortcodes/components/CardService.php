@@ -12,19 +12,14 @@ function CardService($atts, $content)
     $link = esc_url($link);
 ?>
 <div class="card-service">
-    <div class="card-service-img">
-        <a href="<?php echo $link; ?>" class="block _4yir">
-            <img src="<?php echo wp_get_attachment_image_url($img,'full'); ?>">
-        </a>
+    <div class="card-service-title wow animate__animated animate__fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.1s">
+        <h3 class="_2wqm-title"><?php echo $title; ?></h3>
     </div>
-    <div class="card-service-title">
-        <a href="<?php echo $link; ?>" class="_7hjf block">
-            <div class="_6cfb">
-                <h3 class="_2wqm-title"><?php echo $title; ?></h3>
-                <p class="_21ux"><?php echo $description; ?></p>
-            </div>
-            <i class="fa-regular fa-arrow-up-right"></i>
-        </a>
+    <div class="card-service-img wow animate__animated animate__zoomIn" data-wow-duration="0.8s" data-wow-delay="0.3s">
+        <img src="<?php echo wp_get_attachment_image_url($img,'full'); ?>">
+    </div>
+    <div class="card-service-description wow animate__animated animate__fadeInUp" data-wow-duration="0.8s" data-wow-delay="0.5s">
+        <p class="_21ux"><?php echo $description; ?></p>
     </div>
 </div>
 <?php

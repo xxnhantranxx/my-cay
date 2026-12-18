@@ -1,13 +1,4 @@
 <?php
-/**
- * @package ACF
- * @author  WP Engine
- *
- * © 2026 Advanced Custom Fields (ACF®). All rights reserved.
- * "ACF" is a trademark of WP Engine.
- * Licensed under the GNU General Public License v2 or later.
- * https://www.gnu.org/licenses/gpl-2.0.html
- */
 
 if ( ! class_exists( 'acf_field_relationship' ) ) :
 
@@ -38,33 +29,12 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 				'return_format'        => 'object',
 				'bidirectional_target' => array(),
 			);
-			add_filter( 'acf/conditional_logic/choices', array( $this, 'render_field_relation_conditional_choices' ), 10, 3 );
 
 			// extra
 			add_action( 'wp_ajax_acf/fields/relationship/query', array( $this, 'ajax_query' ) );
 			add_action( 'wp_ajax_nopriv_acf/fields/relationship/query', array( $this, 'ajax_query' ) );
 		}
 
-		/**
-		 * Filters choices in relation conditions.
-		 *
-		 * @since 6.3
-		 *
-		 * @param array  $choices           The selected choice.
-		 * @param array  $conditional_field The conditional field settings object.
-		 * @param string $rule_value        The rule value.
-		 * @return array
-		 */
-		public function render_field_relation_conditional_choices( $choices, $conditional_field, $rule_value ) {
-			if ( ! is_array( $conditional_field ) || $conditional_field['type'] !== 'relationship' ) {
-				return $choices;
-			}
-			if ( ! empty( $rule_value ) ) {
-				$post_title = esc_html( get_the_title( $rule_value ) );
-				$choices    = array( $rule_value => $post_title );
-			}
-			return $choices;
-		}
 
 		/**
 		 * description
@@ -76,6 +46,7 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 		 * @param   $post_id (int)
 		 * @return  $post_id (int)
 		 */
+
 		function input_admin_enqueue_scripts() {
 
 			// localize
@@ -89,44 +60,46 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 			);
 		}
 
+
 		/**
-		 * Returns AJAX results for the Relationship field.
+		 * description
 		 *
-		 * @since 5.0.0
+		 * @type    function
+		 * @date    24/10/13
+		 * @since   5.0.0
 		 *
-		 * @return void
+		 * @param   $post_id (int)
+		 * @return  $post_id (int)
 		 */
-		public function ajax_query() {
-			$nonce             = acf_request_arg( 'nonce', '' );
-			$key               = acf_request_arg( 'field_key', '' );
-			$conditional_logic = (bool) acf_request_arg( 'conditional_logic', false );
 
-			if ( $conditional_logic ) {
-				if ( ! acf_current_user_can_admin() ) {
-					die();
-				}
+		function ajax_query() {
 
-				// Use the standard ACF admin nonce.
-				$nonce = '';
-				$key   = '';
-			}
-
-			if ( ! acf_verify_ajax( $nonce, $key, ! $conditional_logic, 'relationship' ) ) {
+			// validate
+			if ( ! acf_verify_ajax() ) {
 				die();
 			}
 
-			acf_send_ajax_results( $this->get_ajax_query( $_POST ) );
+			// get choices
+			$response = $this->get_ajax_query( $_POST );
+
+			// return
+			acf_send_ajax_results( $response );
 		}
 
+
 		/**
-		 * Returns an array of data formatted for use in a select2 AJAX response.
+		 * This function will return an array of data formatted for use in a select2 AJAX response
 		 *
-		 * @since 5.0.9
+		 * @type    function
+		 * @date    15/10/2014
+		 * @since   5.0.9
 		 *
-		 * @param array $options An array of options for the query.
-		 * @return array|false
+		 * @param   $options (array)
+		 * @return  (array)
 		 */
-		public function get_ajax_query( $options = array() ) {
+
+		function get_ajax_query( $options = array() ) {
+
 			// defaults
 			$options = wp_parse_args(
 				$options,
@@ -136,7 +109,6 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 					'field_key' => '',
 					'paged'     => 1,
 					'post_type' => '',
-					'include'   => '',
 					'taxonomy'  => '',
 				)
 			);
@@ -155,10 +127,11 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 
 			// paged
 			$args['posts_per_page'] = 20;
-			$args['paged']          = (int) $options['paged'];
+			$args['paged']          = intval( $options['paged'] );
 
 			// search
-			if ( $options['s'] !== '' && empty( $options['include'] ) ) {
+			if ( $options['s'] !== '' ) {
+
 				// strip slashes (search may be integer)
 				$s = wp_unslash( strval( $options['s'] ) );
 
@@ -167,92 +140,55 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 				$is_search = true;
 			}
 
-			// post_type - validate user input against field config to prevent bypass.
-			if ( ! empty( $field['post_type'] ) ) {
-				$allowed_post_types = acf_get_array( $field['post_type'] );
-
-				if ( ! empty( $options['post_type'] ) ) {
-					// User is filtering - only allow post types within field config.
-					$requested_types   = acf_get_array( $options['post_type'] );
-					$args['post_type'] = array_intersect( $requested_types, $allowed_post_types );
-
-					if ( empty( $args['post_type'] ) ) {
-						// Requested types not allowed, fall back to field config.
-						$args['post_type'] = $allowed_post_types;
-					}
-				} else {
-					$args['post_type'] = $allowed_post_types;
-				}
-			} elseif ( ! empty( $options['post_type'] ) ) {
-				// No field restriction, allow user filter.
+			// post_type
+			if ( ! empty( $options['post_type'] ) ) {
 				$args['post_type'] = acf_get_array( $options['post_type'] );
+			} elseif ( ! empty( $field['post_type'] ) ) {
+				$args['post_type'] = acf_get_array( $field['post_type'] );
 			} else {
 				$args['post_type'] = acf_get_post_types();
 			}
 
-			// Post status - use field config only, don't accept from user input.
-			if ( ! empty( $field['post_status'] ) ) {
+			// post status
+			if ( ! empty( $options['post_status'] ) ) {
+				$args['post_status'] = acf_get_array( $options['post_status'] );
+			} elseif ( ! empty( $field['post_status'] ) ) {
 				$args['post_status'] = acf_get_array( $field['post_status'] );
 			}
 
-			// taxonomy - validate user input against field config to prevent bypass.
-			if ( ! empty( $field['taxonomy'] ) ) {
-				// Field has taxonomy restrictions.
-				$allowed_terms = acf_decode_taxonomy_terms( $field['taxonomy'] );
+			// taxonomy
+			if ( ! empty( $options['taxonomy'] ) ) {
 
-				if ( ! empty( $options['taxonomy'] ) ) {
-					// User is filtering - validate both taxonomy AND term are allowed.
-					$term = acf_decode_taxonomy_term( $options['taxonomy'] );
-
-					if ( $term && isset( $allowed_terms[ $term['taxonomy'] ] ) && in_array( $term['term'], $allowed_terms[ $term['taxonomy'] ], true ) ) {
-						// Taxonomy:term combination is allowed.
-						$args['tax_query']   = array();
-						$args['tax_query'][] = array(
-							'taxonomy' => $term['taxonomy'],
-							'field'    => 'slug',
-							'terms'    => $term['term'],
-						);
-					} else {
-						// Requested taxonomy:term not allowed, fall back to field config.
-						$args['tax_query'] = array( 'relation' => 'OR' );
-
-						foreach ( $allowed_terms as $k => $v ) {
-							$args['tax_query'][] = array(
-								'taxonomy' => $k,
-								'field'    => 'slug',
-								'terms'    => $v,
-							);
-						}
-					}
-				} else {
-					// No user filter, use field config.
-					$args['tax_query'] = array( 'relation' => 'OR' );
-
-					foreach ( $allowed_terms as $k => $v ) {
-						$args['tax_query'][] = array(
-							'taxonomy' => $k,
-							'field'    => 'slug',
-							'terms'    => $v,
-						);
-					}
-				}
-			} elseif ( ! empty( $options['taxonomy'] ) ) {
-				// No field restriction, allow user filter.
+				// vars
 				$term = acf_decode_taxonomy_term( $options['taxonomy'] );
 
-				if ( $term ) {
-					$args['tax_query']   = array();
+				// tax query
+				$args['tax_query'] = array();
+
+				// append
+				$args['tax_query'][] = array(
+					'taxonomy' => $term['taxonomy'],
+					'field'    => 'slug',
+					'terms'    => $term['term'],
+				);
+			} elseif ( ! empty( $field['taxonomy'] ) ) {
+
+				// vars
+				$terms = acf_decode_taxonomy_terms( $field['taxonomy'] );
+
+				// append to $args
+				$args['tax_query'] = array(
+					'relation' => 'OR',
+				);
+
+				// now create the tax queries
+				foreach ( $terms as $k => $v ) {
 					$args['tax_query'][] = array(
-						'taxonomy' => $term['taxonomy'],
+						'taxonomy' => $k,
 						'field'    => 'slug',
-						'terms'    => $term['term'],
+						'terms'    => $v,
 					);
 				}
-			}
-
-			if ( ! empty( $options['include'] ) ) {
-				// If we have an include, we need to return only the selected posts.
-				$args['post__in'] = array( (int) $options['include'] );
 			}
 
 			// filters
@@ -300,15 +236,20 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 			}
 
 			// add as optgroup or results
-			if ( count( $args['post_type'] ) === 1 ) {
+			if ( count( $args['post_type'] ) == 1 ) {
 				$results = $results[0]['children'];
 			}
 
-			return array(
+			// vars
+			$response = array(
 				'results' => $results,
 				'limit'   => $args['posts_per_page'],
 			);
+
+			// return
+			return $response;
 		}
+
 
 		/**
 		 * This function will return an array containing id, text and maybe description data
@@ -321,6 +262,7 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 		 * @param   $text (string)
 		 * @return  (array)
 		 */
+
 		function get_post_result( $id, $text ) {
 
 			// vars
@@ -346,6 +288,7 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 		 * @param   $post_id (int) the post_id to which this value is saved to
 		 * @return  (string)
 		 */
+
 		function get_post_title( $post, $field, $post_id = 0, $is_search = 0 ) {
 
 			// get post_id
@@ -354,7 +297,7 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 			}
 
 			// vars
-			$title = esc_html( acf_get_post_title( $post, $is_search ) );
+			$title = acf_get_post_title( $post, $is_search );
 
 			// featured_image
 			if ( acf_in_array( 'featured_image', $field['elements'] ) ) {
@@ -391,6 +334,7 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 		 * @since   3.6
 		 * @date    23/01/13
 		 */
+
 		function render_field( $field ) {
 
 			// vars
@@ -454,7 +398,6 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 				'data-paged'     => 1,
 				'data-post_type' => '',
 				'data-taxonomy'  => '',
-				'data-nonce'     => wp_create_nonce( 'acf_field_' . $this->name . '_' . $field['key'] ),
 			);
 
 			?>
@@ -738,6 +681,7 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 		 *
 		 * @return  $value (mixed) the modified value
 		 */
+
 		function format_value( $value, $post_id, $field ) {
 
 			// bail early if no value
@@ -778,6 +722,7 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 		 * @param   $post_id (int)
 		 * @return  $post_id (int)
 		 */
+
 		function validate_value( $valid, $value, $field, $input ) {
 
 			// default
@@ -914,46 +859,6 @@ if ( ! class_exists( 'acf_field_relationship' ) ) :
 		 */
 		public function format_value_for_rest( $value, $post_id, array $field ) {
 			return acf_format_numerics( $value );
-		}
-
-		/**
-		 * Formats the field value for JSON-LD output.
-		 *
-		 * @since 6.8.0
-		 *
-		 * @param mixed          $value   The value of the field.
-		 * @param integer|string $post_id The ID of the post.
-		 * @param array          $field   The field array.
-		 * @return mixed
-		 */
-		public function format_value_for_jsonld( $value, $post_id, $field ) {
-			$value = acf_format_numerics( $value );
-
-			if ( ! $value ) {
-				return $value;
-			}
-
-			if ( is_array( $value ) ) {
-				return array_map(
-					function ( $post_id ) {
-						return get_permalink( $post_id );
-					},
-					$value
-				);
-			}
-
-			return get_permalink( $value );
-		}
-
-		/**
-		 * Returns an array of JSON-LD Property output types that are supported by this field type.
-		 *
-		 * @since 6.8
-		 *
-		 * @return string[]
-		 */
-		public function get_jsonld_output_types(): array {
-			return array( 'Thing', 'URL' );
 		}
 	}
 
