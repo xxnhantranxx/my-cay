@@ -48,7 +48,7 @@ function live_search_products_handler() {
     try {
         // Thiết lập tham số tìm kiếm
         $args = array(
-            'post_type'      => array('post', 'page', 'album'),
+            'post_type'      => array('post', 'page', 'album', 'mon-an'),
             'post_status'    => 'publish',
             's'              => $query,
             'posts_per_page' => 4,
@@ -83,6 +83,13 @@ function live_search_products_handler() {
                     case 'album':
                         $type_label = 'Album';
                         $excerpt_content = get_field('description_album');
+                        break;
+                    case 'mon-an':
+                        $type_label = 'Món ăn';
+                        $raw_desc = function_exists('get_field')
+                            ? get_field('desc_dish')
+                            : get_post_meta(get_the_ID(), 'desc_dish', true);
+                        $excerpt_content = is_scalar($raw_desc) ? wp_strip_all_tags((string) $raw_desc) : '';
                         break;
                 }
                 
@@ -126,4 +133,45 @@ function live_search_products_handler() {
 
 // Đăng ký endpoint AJAX
 add_action('wp_ajax_live_search_products', 'live_search_products_handler');
-add_action('wp_ajax_nopriv_live_search_products', 'live_search_products_handler'); 
+add_action('wp_ajax_nopriv_live_search_products', 'live_search_products_handler');
+
+/**
+ * Xử lý AJAX lọc danh mục cho component MenuSection.
+ */
+function menu_section_filter_handler()
+{
+    check_ajax_referer('menu_section_filter_nonce', 'nonce');
+
+    if (!function_exists('menu_section_query_dishes')) {
+        wp_send_json_error(array('message' => 'MenuSection component is unavailable.'), 500);
+        return;
+    }
+
+    $term_id = isset($_POST['term_id']) ? absint(wp_unslash($_POST['term_id'])) : 0;
+    $term = $term_id > 0 ? get_term($term_id, 'danh-muc-mon-an') : null;
+    if (!$term || is_wp_error($term)) {
+        wp_send_json_error(array('message' => 'Invalid or missing category.'), 400);
+        return;
+    }
+
+    $posts_per_page = isset($_POST['posts_per_page']) ? absint(wp_unslash($_POST['posts_per_page'])) : 10;
+    $orderby = isset($_POST['orderby']) ? sanitize_key(wp_unslash($_POST['orderby'])) : 'date';
+    $order = isset($_POST['order']) ? sanitize_key(wp_unslash($_POST['order'])) : 'desc';
+    $enable_link = isset($_POST['enable_link']) && wp_unslash($_POST['enable_link']) === 'yes';
+    $btn_text = isset($_POST['btn_text']) ? sanitize_text_field(wp_unslash($_POST['btn_text'])) : '';
+
+    $posts = menu_section_query_dishes($term_id, $posts_per_page, $orderby, $order);
+    $meta = menu_section_resolve_meta($term_id, '', '', $btn_text, '', false);
+    $cards_html = menu_section_render_slides($posts, $enable_link);
+
+    wp_send_json_success(array(
+        'title'        => $meta['title'],
+        'description'  => $meta['description'],
+        'button_label' => $meta['button_label'],
+        'button_url'   => $meta['button_url'],
+        'cards_html'   => $cards_html,
+    ));
+}
+
+add_action('wp_ajax_menu_section_filter', 'menu_section_filter_handler');
+add_action('wp_ajax_nopriv_menu_section_filter', 'menu_section_filter_handler');

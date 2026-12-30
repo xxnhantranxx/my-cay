@@ -1,3 +1,13 @@
+@media only screen and (max-width: 1366px) {
+  .Section_1 .BannerHero .content-banner {
+    top: 145px;
+    left: 300px;
+  }
+  #main .gt_1 .banner-top-gt .content-banner {
+    bottom: 30px;
+    left: 90px;
+  }
+}
 @media only screen and (max-width: 800px) {
   #main-menu.mobile-sidebar .navbar-header {
     background: #000;
@@ -277,7 +287,7 @@
     width: calc(50% - 10px);
     border-radius: 16px;
     padding: 12px;
-    background: #FFF;
+    background: #fff;
   }
   .con_so_thong_ke .box_icon_s41::before {
     display: none;

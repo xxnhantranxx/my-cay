@@ -1,4 +1,13 @@
 <?php get_header(); ?>
+<?php
+$categories = get_the_category(get_queried_object_id());
+$cat_title = (!empty($categories) && !is_wp_error($categories)) ? $categories[0]->name : 'Tin tức';
+echo do_shortcode('[section label="Banner Top" padding="0px" class="section_page_banner"]
+    [BannerWebsite img="388" class="banner-page"]
+        <h2>' . esc_html($cat_title) . '</h2>
+    [/BannerWebsite]
+[/section]');
+?>
 <section class="section SinglePost">
     <div class="section-bg fill"></div>
     <div class="section-content relative">
@@ -14,10 +23,6 @@
                                 <span class="_9mwk">Ngày đăng:</span>
                                 <span class="_2ylh"><?php echo get_the_date('d/m/Y'); ?></span>
                                 <span class="_0vgy">Lúc <?php echo get_the_time('H:i'); ?></span>
-                            </div>
-                            <div class="count-view">
-                                <span class="_4afh"><?php echo do_shortcode('[post-views]'); ?></span>
-                                <span class="_0pkb">lượt xem</span>
                             </div>
                         </div>
                         <div class="SharePost">
@@ -81,5 +86,4 @@
         </div>
     </div>
 </section>
-<?php echo do_shortcode('[block id="form-tin-tuc"]'); ?>
 <?php get_footer(); ?>

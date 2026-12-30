@@ -4,7 +4,7 @@ Author: Translate AI Multilingual Solutions
 Tags: translate, translator, multilingual, translation, language
 Requires at least: 6.0.1
 Tested up to: 7.2
-Stable tag: 5.0.2
+Stable tag: 5.0.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Donate link: https://gtranslate.io/?xyz=998#pricing
@@ -284,6 +284,12 @@ If you want us to translate your website professionally or provide you a proofre
 8. User Dashboard (paid)
 
 == Changelog ==
+= 5.0.3 =
+* Fixed a PHP 8.5 deprecation warning when generating hreflang tags
+* Improved browser language detection in the paid version by mapping Norwegian Nynorsk (nn) and Norwegian Bokmal (nb) to Norwegian (no)
+* Fixed an issue where the first language selection could fail while the translation library was loading
+* Fixed a JavaScript console error when hovering over or focusing on the language selector
+
 = 5.0.2 =
 * Security: Fixed unauthorized admin notice updates by adding permission checks, nonce verification, and notice-key validation
 * Fixed automatic language redirects to preserve query parameters

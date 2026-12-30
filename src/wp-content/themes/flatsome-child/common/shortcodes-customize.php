@@ -4,7 +4,7 @@ function SearchButton()
     ob_start();?>
 <div class="SearchButton">
     <div class="icon-search-customize" aria-label="Search">
-        <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/icons/icon_search.svg" alt="Search"
+        <img src="<?php echo get_stylesheet_directory_uri(); ?>/img/icons/Icon_search.svg" alt="Search"
             class="search-icon">
     </div>
     <div class="content-search">

@@ -34,3 +34,6 @@ require_once __DIR__ . '/components/MegaMenuLv2.php';
 require_once __DIR__ . '/components/MegaMenuLv3.php';
 require_once __DIR__ . '/components/QuyTrinh.php';
 require_once __DIR__ . '/components/Wave.php';
+require_once __DIR__ . '/components/MenuTabs.php';
+require_once __DIR__ . '/components/MenuSection.php';
+require_once __DIR__ . '/components/BranchDirectory.php';

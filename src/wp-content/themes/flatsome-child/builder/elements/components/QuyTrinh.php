@@ -14,6 +14,15 @@ add_ux_builder_shortcode( 'QuyTrinh', array(
 	        'heading' => __( 'Hướng dẫn', 'flatsome' ),
             'description' => 'Sửa trong quản trị Tuỳ Chọn > <a target="blank" style="color:#9aa506" href="'.home_url().'/wp-admin/admin.php?page=quy-trinh">Quy trình</a>',
             'options' => array(
+                'layout' => array(
+                    'type'    => 'select',
+                    'heading' => __('Kiểu hiển thị'),
+                    'default' => 'home',
+                    'options' => array(
+                        'home'   => 'Trang chủ (Năm + mô tả ngắn)',
+                        'detail' => 'Chi tiết (Năm + tiêu đề + mô tả dài)',
+                    ),
+                ),
                 'class' => array(
                     'type' => 'textfield',
                     'heading' => 'Class',

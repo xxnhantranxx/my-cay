@@ -21,6 +21,32 @@ add_ux_builder_shortcode( 'ButtonBFF', array(
             'heading' => __('Link'),
             'default' => ''
         ),
+        'show_prefix_icon' => array(
+            'type' => 'checkbox',
+            'heading' => __('Bật icon tiền tố'),
+            'default' => 'false',
+        ),
+        'prefix_icon' => array(
+            'type' => 'textfield',
+            'full_width' => true,
+            'heading' => __('Icon tiền tố (Font Awesome)'),
+            'placeholder' => 'VD: fa-solid fa-phone',
+            'default' => '',
+            'conditions' => 'show_prefix_icon === "true"',
+        ),
+        'show_suffix_icon' => array(
+            'type' => 'checkbox',
+            'heading' => __('Bật icon hậu tố'),
+            'default' => 'false',
+        ),
+        'suffix_icon' => array(
+            'type' => 'textfield',
+            'full_width' => true,
+            'heading' => __('Icon hậu tố (Font Awesome)'),
+            'placeholder' => 'VD: fa-light fa-arrow-right-long',
+            'default' => '',
+            'conditions' => 'show_suffix_icon === "true"',
+        ),
         'class' => array(
             'type' => 'textfield',
             'full_width' => true,

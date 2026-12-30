@@ -388,6 +388,37 @@
                 },
             }
         },
+        MenuSection: {
+            selector: '.menu-section-slider',
+            options(element) {
+                const section = element.closest('.menu-section');
+                const prevEl = section ? section.querySelector('.menu-section-prev') : null;
+                const nextEl = section ? section.querySelector('.menu-section-next') : null;
+                return {
+                    slidesPerView: 1.5,
+                    spaceBetween: 16,
+                    watchOverflow: true,
+                    grabCursor: true,
+                    observer: true,
+                    observeParents: true,
+                    navigation: (prevEl && nextEl) ? { nextEl, prevEl } : false,
+                    breakpoints: {
+                        576: {
+                            slidesPerView: 2,
+                            spaceBetween: 16,
+                        },
+                        768: {
+                            slidesPerView: 3,
+                            spaceBetween: 20,
+                        },
+                        1024: {
+                            slidesPerView: 5,
+                            spaceBetween: 20,
+                        },
+                    },
+                };
+            }
+        },
     };
 
     /**
@@ -457,12 +488,19 @@
             const hasSlides = element.querySelector('.swiper-slide');
             if (!inUXBuilder && !hasSlides) return;
 
-            const options = inUXBuilder
-                ? Object.assign({}, config.options, { observer: true, observeParents: true })
+            const baseOptions = typeof config.options === 'function'
+                ? config.options(element)
                 : config.options;
+            const options = inUXBuilder
+                ? Object.assign({}, baseOptions, { observer: true, observeParents: true })
+                : baseOptions;
 
-            const instanceKey = index === 0 ? name : `${name}_${index}`;
-            if (swiperInstances[instanceKey]?.destroy && swiperInstances[instanceKey].el !== element) {
+            const sectionId = element.closest('.menu-section')?.id;
+            const instanceKey = sectionId
+                ? `${name}_${sectionId}`
+                : (index === 0 ? name : `${name}_${index}`);
+
+            if (scope === document && swiperInstances[instanceKey]?.destroy && swiperInstances[instanceKey].el !== element) {
                 swiperInstances[instanceKey].destroy(true, true);
             }
 
@@ -561,6 +599,114 @@
             });
         }
     }
+
+    // ---- MenuSection: Lọc danh mục AJAX & re-init Swiper ----
+    const menuAbortRegistry = new WeakMap();
+    const menuRequestSeqRegistry = new WeakMap();
+
+    function setMenuSectionActiveTab(section, activeBtn) {
+        section.querySelectorAll('.menu-section-tab').forEach(btn => {
+            const isActive = btn === activeBtn;
+            btn.classList.toggle('is-active', isActive);
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+    }
+
+    function updateMenuSectionDOM(section, data) {
+        const titleEl = section.querySelector('.menu-section-title');
+        if (titleEl && typeof data.title === 'string') {
+            titleEl.textContent = data.title;
+        }
+
+        const descEl = section.querySelector('.menu-section-desc');
+        if (descEl && typeof data.description === 'string') {
+            descEl.textContent = data.description;
+            descEl.style.display = data.description.trim() === '' ? 'none' : '';
+        }
+
+        const sliderEl = section.querySelector('.menu-section-slider');
+        const wrapperEl = sliderEl?.querySelector('.swiper-wrapper');
+        if (wrapperEl && typeof data.cards_html === 'string') {
+            if (sliderEl.swiper && !sliderEl.swiper.destroyed) {
+                sliderEl.swiper.destroy(true, true);
+            }
+            wrapperEl.innerHTML = data.cards_html;
+            initSlider('MenuSection', sliderConfigs.MenuSection, section);
+        }
+
+        const btnLink = section.querySelector('.menu-section-footer .button-bff');
+        if (btnLink) {
+            if (typeof data.button_url === 'string' && data.button_url !== '') {
+                btnLink.setAttribute('href', data.button_url);
+            }
+            const btnLabelEl = btnLink.querySelector('._7vko');
+            if (btnLabelEl && typeof data.button_label === 'string') {
+                btnLabelEl.textContent = data.button_label;
+            }
+        }
+    }
+
+    function handleMenuSectionTabClick(section, tabBtn) {
+        if (tabBtn.classList.contains('is-active')) return;
+        if (typeof menu_section_ajax === 'undefined' || !menu_section_ajax.ajax_url) return;
+
+        const prevController = menuAbortRegistry.get(section);
+        if (prevController) {
+            prevController.abort();
+        }
+
+        const controller = new AbortController();
+        menuAbortRegistry.set(section, controller);
+
+        const nextSeq = (menuRequestSeqRegistry.get(section) || 0) + 1;
+        menuRequestSeqRegistry.set(section, nextSeq);
+
+        const formData = new FormData();
+        formData.append('action', 'menu_section_filter');
+        formData.append('nonce', menu_section_ajax.nonce);
+        formData.append('term_id', tabBtn.getAttribute('data-term-id') || '0');
+        formData.append('posts_per_page', section.getAttribute('data-posts-per-page') || '10');
+        formData.append('orderby', section.getAttribute('data-orderby') || 'date');
+        formData.append('order', section.getAttribute('data-order') || 'DESC');
+        formData.append('enable_link', section.getAttribute('data-enable-link') || 'no');
+        formData.append('btn_text', section.getAttribute('data-btn-text') || '');
+
+        section.classList.add('is-loading');
+
+        fetch(menu_section_ajax.ajax_url, {
+            method: 'POST',
+            body: formData,
+            signal: controller.signal,
+            credentials: 'same-origin',
+        })
+            .then(response => response.json())
+            .then(payload => {
+                if (menuRequestSeqRegistry.get(section) !== nextSeq) return;
+                if (!payload || !payload.success || !payload.data) {
+                    throw new Error('Invalid AJAX response');
+                }
+                setMenuSectionActiveTab(section, tabBtn);
+                updateMenuSectionDOM(section, payload.data);
+            })
+            .catch(err => {
+                if (err && err.name === 'AbortError') return;
+                console.error('MenuSection AJAX error:', err);
+            })
+            .finally(() => {
+                if (menuRequestSeqRegistry.get(section) === nextSeq) {
+                    section.classList.remove('is-loading');
+                }
+            });
+    }
+
+    document.addEventListener('click', e => {
+        const tabBtn = e.target.closest?.('.menu-section-tab');
+        if (!tabBtn) return;
+        const section = tabBtn.closest('.menu-section');
+        if (!section) return;
+        e.preventDefault();
+        handleMenuSectionTabClick(section, tabBtn);
+    });
 
     // Đăng ký sớm nếu Flatsome đã load trước script này
     registerFlatsomeBehavior();

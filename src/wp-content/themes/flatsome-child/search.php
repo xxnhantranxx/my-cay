@@ -7,19 +7,27 @@
  */
 get_header();
 
+echo do_shortcode('[section label="Banner Top" padding="0px" class="section_page_banner"]
+    [BannerWebsite img="388" class="banner-page"]
+        <h2>Tìm kiếm</h2>
+    [/BannerWebsite]
+[/section]');
+
 $s = get_search_query();
 $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
 $posts_per_page = get_option('posts_per_page', 10);
 $original_query = null;
 $query_all = null;
 
-// Kiểm tra nếu từ khóa tìm kiếm rỗng hoặc ít hơn 3 ký tự
-if (empty($s) || strlen($s) < 3) {
+$s_length = function_exists('mb_strlen') ? mb_strlen($s, 'UTF-8') : strlen($s);
+
+// Kiểm tra nếu từ khóa tìm kiếm rỗng hoặc ít hơn 2 ký tự (đồng bộ với Live Search)
+if (empty($s) || $s_length < 2) {
     $total_results = 0;
 } else {
     // Truy vấn tổng hợp tất cả các post types
     $args_all = array(
-        'post_type'      => array('product', 'post', 'page', 'album'),
+        'post_type'      => array('product', 'post', 'page', 'album', 'mon-an'),
         'posts_per_page' => $posts_per_page,
         'paged'          => $paged,
         'orderby'        => 'title',
@@ -74,6 +82,13 @@ if (empty($s) || strlen($s) < 3) {
                                         case 'album':
                                             $type_label = 'Album';
                                             $excerpt_content = get_field('description_album');
+                                            break;
+                                        case 'mon-an':
+                                            $type_label = 'Món ăn';
+                                            $raw_desc = function_exists('get_field')
+                                                ? get_field('desc_dish')
+                                                : get_post_meta(get_the_ID(), 'desc_dish', true);
+                                            $excerpt_content = is_scalar($raw_desc) ? wp_strip_all_tags((string) $raw_desc) : '';
                                             break;
                                     }
                                 ?>

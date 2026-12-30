@@ -62,10 +62,11 @@ function enqueue_footer_scripts() {
     ];
     enqueue_scripts($scripts);
 
-    // Truyền biến custom_ajax_object vào JavaScript
-    // wp_localize_script('handle-ajax', 'custom_ajax_object', array(
-    //     'ajax_url' => admin_url('admin-ajax.php')
-    // ));
+    // Truyền biến AJAX cho MenuSection (đã tích hợp trong SwiperCustomize.js)
+    wp_localize_script('swiper-customize', 'menu_section_ajax', array(
+        'ajax_url' => admin_url('admin-ajax.php'),
+        'nonce'    => wp_create_nonce('menu_section_filter_nonce'),
+    ));
 }
 add_action('wp_footer', 'enqueue_footer_scripts');
 
