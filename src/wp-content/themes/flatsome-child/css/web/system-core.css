@@ -862,7 +862,7 @@ body,
   font-size: 41px;
   font-style: normal;
   font-weight: 600;
-  line-height: 30px;
+  line-height: 1.4em;
   margin-bottom: 20px;
 }
 .HeadingIcon .description {

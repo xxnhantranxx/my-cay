@@ -2,6 +2,10 @@
   background: transparent;
 }
 
+.stuck .header-main {
+  background: #000;
+}
+
 .header-top {
   background: transparent;
 }
@@ -45,6 +49,8 @@
 .header-main .header-nav-main > .menu-item .nav-top-link {
   font-size: 15px;
   font-weight: 500;
+  line-height: 50px;
+  padding: 0;
 }
 .header-main .SearchButton .icon-search-customize {
   height: 44px;

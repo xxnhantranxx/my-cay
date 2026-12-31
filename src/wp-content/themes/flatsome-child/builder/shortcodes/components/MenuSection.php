@@ -250,6 +250,9 @@ function MenuSection($atts, $content = null)
 >
     <?php if ($has_tabs && !empty($tabs)) : ?>
     <div class="menu-section-tabs-wrap">
+        <button type="button" class="menu-section-tabs-arrow menu-section-tabs-prev" aria-label="Tab trước" hidden>
+            <i class="fa-light fa-chevron-left" aria-hidden="true"></i>
+        </button>
         <ul class="menu-section-tabs" role="tablist">
             <?php foreach ($tabs as $tab) :
                 $is_active = ((int) $tab['term_id'] === $current_term_id);
@@ -267,14 +270,17 @@ function MenuSection($atts, $content = null)
             </li>
             <?php endforeach; ?>
         </ul>
+        <button type="button" class="menu-section-tabs-arrow menu-section-tabs-next" aria-label="Tab tiếp theo" hidden>
+            <i class="fa-light fa-chevron-right" aria-hidden="true"></i>
+        </button>
     </div>
     <?php endif; ?>
 
     <div class="menu-section-header">
         <h2 class="menu-section-title"><?php echo esc_html($meta['title']); ?></h2>
-        <p class="menu-section-desc"<?php echo trim((string) $meta['description']) === '' ? ' style="display:none;"' : ''; ?>>
-            <?php echo esc_html($meta['description']); ?>
-        </p>
+        <div class="menu-section-desc"<?php echo trim((string) $meta['description']) === '' ? ' style="display:none;"' : ''; ?>>
+            <?php echo wp_kses_post($meta['description']); ?>
+        </div>
     </div>
 
     <div class="menu-section-slider-wrap">

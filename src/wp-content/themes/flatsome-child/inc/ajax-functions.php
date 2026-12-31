@@ -166,7 +166,7 @@ function menu_section_filter_handler()
 
     wp_send_json_success(array(
         'title'        => $meta['title'],
-        'description'  => $meta['description'],
+        'description'  => wp_kses_post($meta['description']),
         'button_label' => $meta['button_label'],
         'button_url'   => $meta['button_url'],
         'cards_html'   => $cards_html,

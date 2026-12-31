@@ -19,7 +19,7 @@ echo do_shortcode('[section label="Banner Top" padding="0px" class="section_page
         <div class="row row-small mt-r1">
             <div class="col large-12 medium-12 small-12 pb-0">
                 <div class="col-inner">
-                    <p class="menu-taxonomy-desc"><?php echo esc_html($term_desc); ?></p>
+                    <div class="menu-taxonomy-desc"><?php echo wp_kses_post($term_desc); ?></div>
                 </div>
             </div>
         </div>

@@ -2,6 +2,10 @@
     background: transparent;
 }
 
+.stuck .header-main {
+    background: #000;
+}
+
 .header-top {
     background: transparent;
 
@@ -54,6 +58,8 @@
             .nav-top-link {
                 font-size: 15px;
                 font-weight: 500;
+                line-height: 50px;
+                padding: 0;
             }
         }
     }

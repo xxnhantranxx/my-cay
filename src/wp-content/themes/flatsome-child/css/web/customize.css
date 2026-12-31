@@ -135,8 +135,24 @@
 .ServiceOther .headding-category .cntt-navigation .cntt-button.cntt-button-service-other-next {
   right: -18px;
 }
+.ServiceOther .SlideServiceOther .service-other-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+@media (max-width: 1023px) {
+  .ServiceOther .SlideServiceOther .service-other-col {
+    gap: 16px;
+  }
+}
+@media (max-width: 767px) {
+  .ServiceOther .SlideServiceOther .service-other-col {
+    gap: 10px;
+  }
+}
 .ServiceOther .SlideServiceOther .card-item {
   position: relative;
+  height: auto;
 }
 .ServiceOther .SlideServiceOther .card-item .card-service-other-img {
   position: relative;
@@ -467,7 +483,6 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  max-width: 85px;
 }
 .QuyTrinh .list_QuyTrinh .item_QuyTrinh ._0ngs ._8oao ._7soq p {
   color: inherit;
@@ -486,12 +501,11 @@
   font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
-  font-family: "Be Vietnam Pro";
 }
 .QuyTrinh.QuyTrinh--detail .list_QuyTrinh .item_QuyTrinh ._0ngs ._8oao ._7soq {
-  max-width: 215px;
-  font-size: 14px;
+  font-size: 12px;
   color: #484554;
+  text-align: justify;
 }
 
 .button_s4 {
@@ -1756,7 +1770,7 @@
 .SinglePostContent .single-post-title h1 {
   color: var(--212121, #212121);
   font-size: 36px;
-  font-weight: 500;
+  font-weight: 700;
   margin-bottom: 0;
 }
 .SinglePostContent ._5ehx {
@@ -2783,7 +2797,7 @@
   background-blend-mode: screen, normal;
   z-index: 1;
   border-radius: 56px;
-  background: url("../../img/bg_9.png") -138.381px 0px/120.261% 101.873% no-repeat, rgb(33, 33, 33);
+  background: url("../../img/bg_9.png") -138.381px 0px/120.261% 101.873% no-repeat;
 }
 
 .inner_text_box h2 {
@@ -3016,4 +3030,388 @@
 #main .section-47 {
   padding-bottom: 100px;
   padding-top: 0;
+}
+
+.con_so_thong_ke {
+  flex-wrap: wrap;
+  gap: 20px 30px;
+}
+.con_so_thong_ke .box_icon_s41 {
+  width: calc(25% - 24px);
+  position: relative;
+}
+.con_so_thong_ke .box_icon_s41::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  background: #000;
+  opacity: 0.1;
+}
+.con_so_thong_ke .box_icon_s41 .icon-box-img {
+  margin-bottom: 0;
+}
+.con_so_thong_ke .box_icon_s41 .icon-box-text h3 {
+  color: #C4171F;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: normal;
+  margin-bottom: 0;
+}
+.con_so_thong_ke .box_icon_s41 .icon-box-text p {
+  color: var(--212121, #383838);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+/* Single Mon An (Chi tiết món ăn) */
+.SingleDishMain {
+  padding: 40px 0 36px;
+  background: #fff;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+.SingleDishMain .sd-r1 {
+  align-items: stretch;
+}
+.SingleDishMain .sd-image-card {
+  height: 100%;
+  padding: 12px;
+  border-radius: 16px;
+  background: #fdf8ee;
+  border: 1px solid rgba(196, 23, 31, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+.SingleDishMain .sd-image-card .sd-image-link {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fff;
+}
+.SingleDishMain .sd-image-card .sd-image-link .sd-main-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  max-height: 480px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  transition: transform 0.35s ease;
+}
+.SingleDishMain .sd-image-card .sd-image-link .sd-zoom-badge {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(11, 11, 11, 0.65);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.SingleDishMain .sd-image-card .sd-image-link:hover:not(.is-placeholder) .sd-main-img {
+  transform: scale(1.04);
+}
+.SingleDishMain .sd-image-card .sd-image-link:hover:not(.is-placeholder) .sd-zoom-badge {
+  background: #c4171f;
+  transform: scale(1.06);
+}
+.SingleDishMain .sd-info-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 28px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(196, 23, 31, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+.SingleDishMain .sd-info-card .sd-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: #484554;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.SingleDishMain .sd-info-card .sd-back-link:hover {
+  color: #c4171f;
+}
+.SingleDishMain .sd-info-card .sd-badge-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.SingleDishMain .sd-info-card .sd-badge-wrap .sd-cat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f8efd8;
+  color: #c4171f;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.SingleDishMain .sd-info-card .sd-badge-wrap .sd-cat-badge:hover {
+  background: #c4171f;
+  color: #fff;
+}
+.SingleDishMain .sd-info-card .sd-title {
+  margin: 0 0 16px;
+  color: #0b0b0b;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.SingleDishMain .sd-info-card .sd-price-box {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: #fdf8ee;
+  border: 1px solid rgba(248, 209, 138, 0.75);
+}
+.SingleDishMain .sd-info-card .sd-price-box .sd-price-label {
+  color: #484554;
+  font-size: 13px;
+  font-weight: 500;
+}
+.SingleDishMain .sd-info-card .sd-price-box .sd-price-value {
+  color: #c4171f;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.SingleDishMain .sd-info-card .sd-desc-box {
+  margin-bottom: 20px;
+}
+.SingleDishMain .sd-info-card .sd-desc-box .sd-desc-content {
+  color: #484554;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+.SingleDishMain .sd-info-card .sd-desc-box .sd-desc-content p:last-child {
+  margin-bottom: 0;
+}
+.SingleDishMain .sd-info-card .sd-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  padding: 14px 0;
+  margin-bottom: 22px;
+  border-top: 1px dashed rgba(196, 23, 31, 0.18);
+  border-bottom: 1px dashed rgba(196, 23, 31, 0.18);
+}
+.SingleDishMain .sd-info-card .sd-highlights .sd-highlight-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #222;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.SingleDishMain .sd-info-card .sd-highlights .sd-highlight-item i {
+  color: #c4171f;
+  font-size: 14px;
+}
+.SingleDishMain .sd-info-card .sd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.SingleDishMain .sd-info-card .sd-actions .sd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.SingleDishMain .sd-info-card .sd-actions .sd-btn.sd-btn--primary {
+  background: #c4171f;
+  border: 1px solid #c4171f;
+  color: #fff;
+}
+.SingleDishMain .sd-info-card .sd-actions .sd-btn.sd-btn--primary:hover {
+  background: #a31219;
+  border-color: #a31219;
+  color: #fff;
+}
+.SingleDishMain .sd-info-card .sd-actions .sd-btn.sd-btn--outline {
+  background: #fdf8ee;
+  border: 1px solid #f8d18a;
+  color: #c4171f;
+}
+.SingleDishMain .sd-info-card .sd-actions .sd-btn.sd-btn--outline:hover {
+  background: #f8d18a;
+  border-color: #f8d18a;
+  color: #0b0b0b;
+}
+.SingleDishMain .sd-info-card .sd-share-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.SingleDishMain .sd-info-card .sd-share-row .sd-share-label {
+  color: #484554;
+  font-size: 13px;
+  font-weight: 500;
+}
+.SingleDishMain .sd-info-card .sd-share-row .sd-share-buttons .social-icons {
+  margin: 0;
+}
+
+.SingleDishContent {
+  padding: 0 0 40px;
+  background: #fff;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+.SingleDishContent .sd-content-box {
+  padding: 28px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(196, 23, 31, 0.14);
+}
+.SingleDishContent .sd-content-box .sd-content-heading {
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #eee;
+  color: #c4171f;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.SingleDishRelated {
+  padding: 12px 0 80px;
+  background: #fff;
+  font-family: "Be Vietnam Pro", sans-serif;
+}
+.SingleDishRelated .sd-related-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.SingleDishRelated .sd-related-header .sd-related-title {
+  margin: 0;
+  color: #c4171f;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.SingleDishRelated .sd-related-header .sd-related-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c4171f;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.SingleDishRelated .sd-related-header .sd-related-more:hover {
+  text-decoration: underline;
+}
+.SingleDishRelated .sd-related-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.SingleDishRelated .sd-related-grid .menu-section-card {
+  width: calc(20% - 16px);
+}
+
+@media (max-width: 1024px) {
+  .SingleDishRelated .sd-related-grid .menu-section-card {
+    width: calc(33.333% - 13.34px);
+  }
+}
+@media (max-width: 849px) {
+  .SingleDishMain {
+    padding: 24px 0 28px;
+  }
+  .SingleDishMain .sd-image-card {
+    margin-bottom: 18px;
+  }
+  .SingleDishMain .sd-image-card .sd-image-link,
+  .SingleDishMain .sd-image-card .sd-image-link .sd-main-img {
+    min-height: 260px;
+    max-height: 360px;
+  }
+  .SingleDishMain .sd-info-card {
+    padding: 20px;
+  }
+  .SingleDishMain .sd-info-card .sd-title {
+    font-size: 24px;
+  }
+  .SingleDishMain .sd-info-card .sd-price-box .sd-price-value {
+    font-size: 20px;
+  }
+  .SingleDishContent .sd-content-box {
+    padding: 20px;
+  }
+  .SingleDishRelated {
+    padding-bottom: 60px;
+  }
+  .SingleDishRelated .sd-related-header .sd-related-title {
+    font-size: 21px;
+  }
+}
+@media (max-width: 767px) {
+  .SingleDishRelated .sd-related-grid {
+    gap: 14px;
+  }
+  .SingleDishRelated .sd-related-grid .menu-section-card {
+    width: calc(50% - 7px);
+  }
+}
+@media (max-width: 550px) {
+  .SingleDishMain .sd-info-card .sd-actions .sd-btn {
+    width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .SingleDishRelated .sd-related-grid .menu-section-card {
+    width: 100%;
+  }
+}
+.sd-share-buttons .social-icons .icon {
+  margin-bottom: 0;
 }

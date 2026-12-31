@@ -76,34 +76,39 @@
         },
         ServiceOther: {
             selector: '.SlideServiceOther',
-            options: {
-                loop: true, // Bật chế độ vòng lặp vô hạn
-                slidesPerView: 4,
-                spaceBetween: 24,
-                // slidesPerGroup: 3,
-                navigation: {
-                    nextEl: ".cntt-button-service-other-next",
-                    prevEl: ".cntt-button-service-other-prev",
-                },
-                grabCursor: true,
-                autoplay: {
-                    delay: 3000,
-                    disableOnInteraction: false,
-                },
-                breakpoints: {
-                    320: {
-                        slidesPerView: 2,
-                        spaceBetween: 10,
+            options(element) {
+                const container = element.closest('.ServiceOther');
+                const prevEl = container ? container.querySelector('.cntt-button-service-other-prev') : null;
+                const nextEl = container ? container.querySelector('.cntt-button-service-other-next') : null;
+
+                return {
+                    loop: true,
+                    slidesPerView: 4,
+                    spaceBetween: 24,
+                    navigation: (prevEl && nextEl) ? { nextEl, prevEl } : {
+                        nextEl: '.cntt-button-service-other-next',
+                        prevEl: '.cntt-button-service-other-prev',
                     },
-                    768: {
-                        slidesPerView: 3,
-                        spaceBetween: 16,
+                    grabCursor: true,
+                    autoplay: {
+                        delay: 3000,
+                        disableOnInteraction: false,
                     },
-                    1024: {
-                        slidesPerView: 4,
-                        spaceBetween: 24,
+                    breakpoints: {
+                        320: {
+                            slidesPerView: 2,
+                            spaceBetween: 10,
+                        },
+                        768: {
+                            slidesPerView: 3,
+                            spaceBetween: 16,
+                        },
+                        1024: {
+                            slidesPerView: 4,
+                            spaceBetween: 24,
+                        },
                     },
-                },
+                };
             }
         },
         SliderHot: {
@@ -495,9 +500,9 @@
                 ? Object.assign({}, baseOptions, { observer: true, observeParents: true })
                 : baseOptions;
 
-            const sectionId = element.closest('.menu-section')?.id;
-            const instanceKey = sectionId
-                ? `${name}_${sectionId}`
+            const customId = element.dataset.swiperId || element.closest('.menu-section')?.id;
+            const instanceKey = customId
+                ? `${name}_${customId}`
                 : (index === 0 ? name : `${name}_${index}`);
 
             if (scope === document && swiperInstances[instanceKey]?.destroy && swiperInstances[instanceKey].el !== element) {
@@ -540,6 +545,7 @@
         Object.keys(sliderConfigs).forEach(name => {
             initSlider(name, sliderConfigs[name], root);
         });
+        initMenuSectionTabsUX(root);
     }
 
     /**
@@ -600,6 +606,107 @@
         }
     }
 
+    // ---- MenuSection: Thanh cuộn tab mobile (nút mũi tên + kéo chuột PC) ----
+    function initMenuSectionTabsUX(root = document) {
+        const scope = unwrapElement(root);
+        if (!scope || typeof scope.querySelectorAll !== 'function') return;
+
+        const wraps = [];
+        if (scope !== document && scope.matches?.('.menu-section-tabs-wrap')) {
+            wraps.push(scope);
+        }
+        scope.querySelectorAll('.menu-section-tabs-wrap').forEach(el => {
+            if (!wraps.includes(el)) wraps.push(el);
+        });
+
+        wraps.forEach(wrap => {
+            if (wrap.dataset.tabsUxInit === '1') return;
+            const tabsEl = wrap.querySelector('.menu-section-tabs');
+            if (!tabsEl) return;
+
+            wrap.dataset.tabsUxInit = '1';
+
+            const prevBtn = wrap.querySelector('.menu-section-tabs-prev');
+            const nextBtn = wrap.querySelector('.menu-section-tabs-next');
+
+            function updateArrows() {
+                const isScrollable = tabsEl.scrollWidth > tabsEl.clientWidth + 2;
+                if (prevBtn) {
+                    prevBtn.hidden = !isScrollable;
+                    prevBtn.disabled = tabsEl.scrollLeft <= 2;
+                }
+                if (nextBtn) {
+                    nextBtn.hidden = !isScrollable;
+                    nextBtn.disabled = tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 2;
+                }
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', () => {
+                    const step = Math.max(140, Math.round(tabsEl.clientWidth * 0.65));
+                    tabsEl.scrollBy({ left: -step, behavior: 'smooth' });
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', () => {
+                    const step = Math.max(140, Math.round(tabsEl.clientWidth * 0.65));
+                    tabsEl.scrollBy({ left: step, behavior: 'smooth' });
+                });
+            }
+
+            let isPointerDown = false;
+            let hasDragged = false;
+            let startX = 0;
+            let startScrollLeft = 0;
+
+            tabsEl.addEventListener('mousedown', e => {
+                if (e.button !== 0 || tabsEl.scrollWidth <= tabsEl.clientWidth + 2) return;
+                isPointerDown = true;
+                hasDragged = false;
+                startX = e.pageX;
+                startScrollLeft = tabsEl.scrollLeft;
+            });
+
+            window.addEventListener('mousemove', e => {
+                if (!isPointerDown) return;
+                const deltaX = e.pageX - startX;
+                if (!hasDragged && Math.abs(deltaX) > 5) {
+                    hasDragged = true;
+                    tabsEl.classList.add('is-dragging');
+                }
+                if (hasDragged) {
+                    tabsEl.scrollLeft = startScrollLeft - deltaX;
+                }
+            });
+
+            function endDrag() {
+                if (!isPointerDown) return;
+                isPointerDown = false;
+                if (hasDragged) {
+                    tabsEl.classList.remove('is-dragging');
+                    tabsEl.dataset.justDragged = '1';
+                    setTimeout(() => {
+                        delete tabsEl.dataset.justDragged;
+                    }, 80);
+                }
+            }
+
+            window.addEventListener('mouseup', endDrag);
+            window.addEventListener('blur', endDrag);
+
+            tabsEl.addEventListener('scroll', updateArrows, { passive: true });
+            window.addEventListener('resize', updateArrows);
+
+            if (typeof ResizeObserver !== 'undefined') {
+                const ro = new ResizeObserver(updateArrows);
+                ro.observe(tabsEl);
+            }
+
+            requestAnimationFrame(updateArrows);
+        });
+    }
+
     // ---- MenuSection: Lọc danh mục AJAX & re-init Swiper ----
     const menuAbortRegistry = new WeakMap();
     const menuRequestSeqRegistry = new WeakMap();
@@ -620,7 +727,7 @@
 
         const descEl = section.querySelector('.menu-section-desc');
         if (descEl && typeof data.description === 'string') {
-            descEl.textContent = data.description;
+            descEl.innerHTML = data.description;
             descEl.style.display = data.description.trim() === '' ? 'none' : '';
         }
 
@@ -702,9 +809,17 @@
     document.addEventListener('click', e => {
         const tabBtn = e.target.closest?.('.menu-section-tab');
         if (!tabBtn) return;
+        const tabsEl = tabBtn.closest('.menu-section-tabs');
+        if (tabsEl && tabsEl.dataset.justDragged === '1') {
+            e.preventDefault();
+            return;
+        }
         const section = tabBtn.closest('.menu-section');
         if (!section) return;
         e.preventDefault();
+        if (typeof tabBtn.scrollIntoView === 'function') {
+            tabBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
         handleMenuSectionTabClick(section, tabBtn);
     });
 
